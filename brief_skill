@@ -1,0 +1,71 @@
+오늘 완성하신 최종 작업 프로세스를 재사용 가능한 전용 스킬 `leecap-stock-briefing-mobile`로 저장했습니다.
+
+### 스킬에 포함된 핵심 자동화 규칙
+
+* **유튜브 영상 분석 및 날짜 자동 추출:** 업로드하신 유튜브 링크의 스크립트와 업로드 날짜(`YY.MM.DD`)를 자동으로 불러와 투자 원칙 요약(2~3장)과 기업별 핵심 사업 구조·리스크를 추출합니다.
+* **Npay 증권 주봉 차트 & 길게 누르기(Long-Press) 링크 연동:** 각 기업의 6자리 종목코드를 매칭해 Npay 증권 공식 주봉 캔들 차트 이미지를 삽입하고, 0.55초간 길게 누르면 Npay 증권 차트 상세 페이지로 연결되도록 구성합니다.
+* **신호등 컬러 배너 & 레이아웃 비율 고정:** `9:16` 모바일 카드 프레임(`360px × 640px`), 균형 잡힌 텍스트·차트 높이 비율, 하단 신호등 컬러 배너(초록·노랑·빨강) 판정 기준을 동일하게 적용합니다.
+* **파일명 자동 명명 (`LeeCap_StockBriefing_Mobile_YYMMDD.html`):** 결과물을 생성하는 당일 날짜를 기준으로 파일명을 자동 생성합니다.
+
+앞으로 새로운 유튜브 링크를 올리시면서 "이 영상들로 모바일 주식 브리핑 HTML 만들어줘"라고 요청하시면 이 스킬이 자동으로 실행됩니다.
+
+leecap-stock-briefing-mobile
+Convert YouTube stock investigation videos (such as 이반장tv 주식 수사반장) into a 9:16 mobile card HTML briefing report with investment principles, per-company business and risk cards, Npay Securities weekly chart images with long-press links, and traffic-light verdict banners. Use whenever the user shares YouTube links to stock analysis videos and asks to generate a mobile card report, stock briefing HTML, or LeeCap_StockBriefing_Mobile file.
+
+Instructions
+LeeCap Stock Briefing Mobile Card Generator
+Generate a standalone, responsive 9:16 mobile card frame HTML briefing file (LeeCap_StockBriefing_Mobile_YYMMDD.html) from one or more YouTube stock analysis videos.
+
+When to Use
+The user provides one or more YouTube URLs containing stock or company analysis (e.g., 주식 수사반장, 종목 분석 영상).
+The user asks to create a mobile stock briefing HTML report, 9:16 card deck, or LeeCap_StockBriefing_Mobile file.
+Output Filename Rule
+Name the output HTML file LeeCap_StockBriefing_Mobile_YYMMDD.html using the current generation date in YYMMDD format (e.g., if generated on November 13, 2026, save as LeeCap_StockBriefing_Mobile_261113.html).
+Step-by-Step Workflow
+1. Fetch Video Transcripts and Metadata
+Call youtube:get_video_information(url=...) for every YouTube link provided by the user.
+Record the exact upload date (publish_date) for each video and format it as YY.MM.DD (e.g., 26.08.28) for the card header badge.
+Extract:
+General market insights, intro commentary, and universal stock evaluation rules shared by the host.
+Every individual company analyzed in the videos, including its sector, core business structure, key risks, and the host's final investment stance.
+2. Look Up Korean Stock Ticker Codes
+Identify the exact 6-digit KRX ticker code (e.g., 005380 for 현대차, 247540 for 에코프로비엠) for every company mentioned.
+Use google:search if any 6-digit ticker code is uncertain. Accurate 6-digit codes are essential so Npay Securities chart images and links resolve properly.
+3. Structure the Cards (9:16 Mobile Frame)
+Design the HTML document with dark-mode card frames (width: 360px; height: 640px; border-radius: 28px) arranged vertically with clean spacing.
+
+Part A: Investment Principles Summary (2 to 3 Intro Cards)
+Place 2 to 3 introductory cards before the company cards.
+Synthesize general stock-picking principles, market psychology lessons, valuation traps, and supply-demand rules discussed across the videos so readers can apply them broadly.
+Include a top badge (투자 원칙 01, INTRO 01 / 03), two structured insight boxes, and a bottom verdict banner.
+Part B: Individual Company Cards (1 Company per Card)
+Each company gets its own dedicated 9:16 card containing four vertical sections inside .card-inner plus a fixed bottom banner:
+
+Header Meta:
+Top row: Upload date badge (📅 YY.MM.DD) on the left, sequence counter (01 / N) on the right.
+Company title with 6-digit ticker (기업명 + <span class="ticker-code">000000</span>) and concise sector subtitle ([섹터 및 핵심 제품]).
+Core Business Structure Box (.fact-box):
+Title: 🔍 핵심 사업 구조
+2 concise bullet points summarizing revenue breakdown, market position, key clients, or growth drivers.
+Key Risks Box (.risk-box):
+Title: ⚠️ 핵심 리스크
+2 concise bullet points summarizing valuation burdens, earnings headwinds, overhang/CB dilution, or chart/supply traps.
+Npay Securities Weekly Chart Box (.chart-box, height: 152px):
+White card frame (background: #FFFFFF; border: 1.5px solid rgba(3, 199, 90, 0.65)) so the white-background chart renders clearly.
+Header bar with <span class="npay-badge">Npay 증권</span> 실제 주봉 차트 and hint text 길게 눌러 차트 이동 ↗.
+Embed the official Npay Securities weekly candle chart image: https://ssl.pstatic.net/imgfinance/chart/item/candle/week/{CODE}.png with fallback onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/{CODE}.png';"
+Link target: https://m.stock.naver.com/domestic/stock/{CODE}/chart
+Attach both standard <a> linking and a 550ms long-press (touchstart/mousedown) handler with a visual progress bar (.press-progress-bar) that opens the Npay Securities chart page in a new tab.
+Bottom Traffic-Light Verdict Banner (.verdict-banner):
+Classify the host's actual conclusion accurately into one of three colors:
+Green (.banner-green): 초록 [긍정/기대] - Strong fundamentals with attractive valuation, turnaround, or catalyst support.
+Yellow (.banner-yellow): 노랑 [관망/실적확인] - Good company or story, but overheated valuation, post-surge consolidation needed (e.g., "do not buy for now"), or earnings confirmation required.
+Red (.banner-red): 빨강 [주의/교체] - Structural margin decline, severe overhang/CB dilution, peaked-out cycle, or faded theme; recommend avoiding or switching.
+Include a punchy headline and a 1-2 sentence actionable takeaway.
+4. Generate and Output the HTML File
+Use google:ds_python_interpreter to write the complete, self-contained HTML file to LeeCap_StockBriefing_Mobile_YYMMDD.html (substituting today's YYMMDD date).
+Confirm file creation and provide a concise summary of the generated cards grouped by video date and traffic-light verdict.
+Gotchas
+Verify actual host verdict vs. superficial positives: Even if a company has strong orders or technology, if the host warns not to buy for now due to a prior surge or needed multi-year consolidation, classify it as Yellow (노랑 [관망/실적확인]), not Green.
+Keep box heights balanced: Keep .chart-box compact (height: 152px) and let .fact-box and .risk-box expand (flex: 1) so text remains easy to read on mobile screens without overflowing the 640px card height.
+Never fabricate ticker codes: Always verify 6-digit KRX codes before generating Npay image URLs.
