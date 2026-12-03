@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeeCap_StockBriefing_Mobile(JulAug)_NpayLink</title>
+<style>
+  :root {
+    --bg-main: #06090F;
+    --card-bg: #101724;
+    --card-border: #1E293B;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --cyan-accent: #38BDF8;
+    --red-accent: #EF4444;
+    --yellow-accent: #F59E0B;
+    --green-accent: #10B981;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px;
+    gap: 44px;
+  }
+
+  .page-header {
+    text-align: center;
+    max-width: 440px;
+  }
+
+  .page-header h1 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--cyan-accent);
+    margin-bottom: 6px;
+  }
+
+  .page-header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* 9:16 Mobile Card Frame */
+  .card-frame {
+    width: 360px;
+    height: 640px;
+    background: radial-gradient(circle at 50% 0%, #172336 0%, #0C121C 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  .card-inner {
+    padding: 15px 16px 6px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* Top Date & Sequence Header */
+  .top-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .upload-date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #38BDF8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 7px;
+    letter-spacing: 0.3px;
+  }
+
+  .intro-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #38BDF8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 3px 10px;
+    border-radius: 8px;
+  }
+
+  .card-seq {
+    font-size: 0.69rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .company-title {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+
+  .ticker-code {
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: #64748B;
+    margin-left: 5px;
+  }
+
+  .sector-subtitle {
+    font-size: 0.73rem;
+    color: #94A3B8;
+    font-weight: 500;
+    margin-top: 2px;
+    margin-bottom: 7px;
+  }
+
+  /* Content Boxes */
+  .section-box {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 11px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+  }
+
+  .section-box.fact-box {
+    background: rgba(56, 189, 248, 0.05);
+    border-color: rgba(56, 189, 248, 0.24);
+  }
+
+  .section-box.risk-box {
+    background: rgba(239, 68, 68, 0.06);
+    border-color: rgba(239, 68, 68, 0.25);
+  }
+
+  .section-box.warn-box {
+    background: rgba(245, 158, 11, 0.06);
+    border-color: rgba(245, 158, 11, 0.25);
+  }
+
+  .box-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    letter-spacing: 0.2px;
+  }
+
+  .fact-box .box-label {
+    color: #38BDF8;
+  }
+
+  .risk-box .box-label {
+    color: #F87171;
+  }
+
+  .warn-box .box-label {
+    color: #FBBF24;
+  }
+
+  .item-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .item-list li {
+    font-size: 0.735rem;
+    line-height: 1.4;
+    color: #E2E8F0;
+    position: relative;
+    padding-left: 11px;
+  }
+
+  .item-list li::before {
+    content: "•";
+    position: absolute;
+    left: 1px;
+    top: -1px;
+    font-size: 0.85rem;
+  }
+
+  .fact-box .item-list li::before {
+    color: #38BDF8;
+  }
+
+  .risk-box .item-list li::before {
+    color: #F87171;
+  }
+
+  .warn-box .item-list li::before {
+    color: #FBBF24;
+  }
+
+  .item-list li strong {
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  /* Npay 증권 실제 주봉 이미지 컨테이너 & 길게 누르기(Long-Press) 링크 */
+  .chart-box {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(3, 199, 90, 0.65);
+    border-radius: 10px;
+    padding: 4px 6px 3px 6px;
+    margin-bottom: 2px;
+    display: flex;
+    flex-direction: column;
+    height: 152px;
+    flex-shrink: 0;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .chart-box.pressing {
+    transform: scale(0.985);
+    box-shadow: 0 0 0 3px rgba(3, 199, 90, 0.5);
+  }
+
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+    padding: 0 2px;
+  }
+
+  .chart-title {
+    font-size: 0.63rem;
+    font-weight: 800;
+    color: #0F172A;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .npay-badge {
+    background: #03C75A;
+    color: #FFFFFF;
+    font-size: 0.56rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .long-press-hint {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: #0284C7;
+    text-decoration: none;
+  }
+
+  .chart-img-link {
+    display: block;
+    width: 100%;
+    height: 126px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #F8FAFC;
+    -webkit-touch-callout: default;
+  }
+
+  .chart-img-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* 길게 누르기 진행 게이지 바 */
+  .press-progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: #03C75A;
+    transition: width 0.55s linear;
+    z-index: 5;
+  }
+
+  .chart-box.pressing .press-progress-bar {
+    width: 100%;
+  }
+
+  /* Traffic Light Banners */
+  .verdict-banner {
+    padding: 9px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #FFFFFF;
+    position: relative;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+  }
+
+  .banner-red {
+    background: linear-gradient(135deg, #B91C1C 0%, #7F1D1D 100%);
+    border-top: 2px solid #EF4444;
+  }
+
+  .banner-yellow {
+    background: linear-gradient(135deg, #B45309 0%, #78350F 100%);
+    border-top: 2px solid #F59E0B;
+  }
+
+  .banner-green {
+    background: linear-gradient(135deg, #047857 0%, #064E3B 100%);
+    border-top: 2px solid #10B981;
+  }
+
+  .verdict-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .light-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .banner-red .light-indicator {
+    background-color: #FCA5A5;
+    box-shadow: 0 0 8px #EF4444;
+  }
+
+  .banner-yellow .light-indicator {
+    background-color: #FDE68A;
+    box-shadow: 0 0 8px #F59E0B;
+  }
+
+  .banner-green .light-indicator {
+    background-color: #A7F3D0;
+    box-shadow: 0 0 8px #10B981;
+  }
+
+  .verdict-subtext {
+    font-size: 0.675rem;
+    line-height: 1.32;
+    color: rgba(255, 255, 255, 0.92);
+  }
+</style>
+</head>
+<body>
+
+  <div class="page-header">
+    <h1>주식 수사반장 브리핑 (7~8월 27개 기업)</h1>
+    <p>9:16 모바일 카드 프레임 · Npay 증권 실제 주봉 이미지 (길게 누르면 Npay 증권 연결)</p>
+  </div>
+
+  <!-- ==================== 투자 원칙 요약 (3장) ==================== -->
+
+  <!-- INTRO 01 -->
+  <div class="card-frame">
+    <div class="card-inner">
+      <div class="top-meta-row">
+        <span class="intro-badge">투자 원칙 01 · 알고리즘과 대중 심리</span>
+        <span class="card-seq">INTRO 01 / 03</span>
+      </div>
+      <h2 class="company-title" style="font-size:1.45rem;margin-top:4px;">알고리즘의 덫과 역발상</h2>
+      <p class="sector-subtitle" style="margin-bottom:12px;">모든 사람이 환호할 때가 가장 위험한 꼭지다</p>
+
+      <div class="section-box risk-box" style="padding:11px 12px;margin-bottom:10px;">
+        <div class="box-label" style="font-size:0.75rem;margin-bottom:6px;">🧠 확증 편향과 알고리즘의 함정</div>
+        <ul class="item-list" style="gap:6px;">
+          <li style="font-size:0.75rem;line-height:1.42;"><strong>알고리즘의 세뇌:</strong> 유튜브·매스컴은 투자자가 보고 싶은 장밋빛 뉴스만 반복 노출합니다. 대중 모두가 완벽한 정답(삼전닉스·조방원 등)이라 외칠 때 이미 폭탄은 터지기 직전입니다.</li>
+          <li style="font-size:0.75rem;line-height:1.42;"><strong>역발상 매매 기준:</strong> 주변에서 주식에 문외한인 사람까지 특정 종목을 극찬하면 즉시 빠져나올 타이밍입니다.</li>
+        </ul>
+      </div>
+
+      <div class="section-box fact-box" style="padding:11px 12px;">
+        <div class="box-label" style="font-size:0.75rem;margin-bottom:6px;">🌊 자연의 섭리와 갭(Gap)의 원리</div>
+        <ul class="item-list" style="gap:6px;">
+          <li style="font-size:0.75rem;line-height:1.42;"><strong>달도 차면 기운다:</strong> 급등의 속도가 비정상적으로 빠르면 후유증도 큽니다. 윗동네에서 발생하는 큰 변동성과 갭은 결국 아래로 메꾸러 내려옵니다.</li>
+          <li style="font-size:0.75rem;line-height:1.42;"><strong>기회와 위기의 이동:</strong> 위기를 찾아가지 말고, 철저히 소외된 곳에서 다음 기회를 찾으십시오.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="verdict-banner banner-red" style="padding:12px 18px;">
+      <div class="verdict-status" style="font-size:0.88rem;">
+        <span class="light-indicator"></span>
+        <span>빨강 [원칙 01] : 군중 심리와 매스컴 맹신 금지</span>
+      </div>
+      <p class="verdict-subtext" style="font-size:0.72rem;">남들이 다 아는 호재에 용기 내지 말고, 중심을 잡아 자기 판단력을 키우십시오.</p>
+    </div>
+  </div>
+
+  <!-- INTRO 02 -->
+  <div class="card-frame">
+    <div class="card-inner">
+      <div class="top-meta-row">
+        <span class="intro-badge">투자 원칙 02 · 실적과 밸류의 함수</span>
+        <span class="card-seq">INTRO 02 / 03</span>
+      </div>
+      <h2 class="company-title" style="font-size:1.45rem;margin-top:4px;">주가는 성장률의 함수다</h2>
+      <p class="sector-subtitle" style="margin-bottom:12px;">사상 최대 실적과 저PER 착시에 속지 마라</p>
+
+      <div class="section-box fact-box" style="padding:11px 12px;margin-bottom:10px;">
+        <div class="box-label" style="font-size:0.75rem;margin-bottom:6px;">📈 성장 vs 성장률 & 원투 펀치</div>
+        <ul class="item-list" style="gap:6px;">
+          <li style="font-size:0.75rem;line-height:1.42;"><strong>이익률 둔화의 법칙:</strong> 영업이익 절대액이 늘어도 증가율(기울기)이 둔화되면 주가는 하락합니다. 이미 큰 시세를 낸 종목은 이전보다 훨씬 센 '투 펀치' 모멘텀이 있어야 오릅니다.</li>
+          <li style="font-size:0.75rem;line-height:1.42;"><strong>주주환원 약발 소진:</strong> 사상 최대 주주환원 발표에도 주가가 못 오르는 것은 시장이 이미 피크아웃을 반영했다는 신호입니다.</li>
+        </ul>
+      </div>
+
+      <div class="section-box warn-box" style="padding:11px 12px;">
+        <div class="box-label" style="font-size:0.75rem;margin-bottom:6px;">🔍 저PER 함정 & 인허가·MOU 검증</div>
+        <ul class="item-list" style="gap:6px;">
+          <li style="font-size:0.75rem;line-height:1.42;"><strong>일시적 저PER 착시:</strong> 호황 정점 구간의 낮은 PER을 맹신하면 업황 둔화 시 큰 손실을 입습니다.</li>
+          <li style="font-size:0.75rem;line-height:1.42;"><strong>MOU·인허가는 자격일 뿐:</strong> 구속력 없는 MOU나 초기 인허가만으로 실적을 과도하게 선반영하지 말고 숫자로 증명될 때까지 확인하십시오.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="verdict-banner banner-yellow" style="padding:12px 18px;">
+      <div class="verdict-status" style="font-size:0.88rem;">
+        <span class="light-indicator"></span>
+        <span>노랑 [원칙 02] : 선반영 여부와 숫자 확인</span>
+      </div>
+      <p class="verdict-subtext" style="font-size:0.72rem;">'바닥을 쳤다(더 안 나빠진다)'는 말과 '좋아진다'는 말을 혼동하지 마십시오.</p>
+    </div>
+  </div>
+
+  <!-- INTRO 03 -->
+  <div class="card-frame">
+    <div class="card-inner">
+      <div class="top-meta-row">
+        <span class="intro-badge">투자 원칙 03 · 수급과 실전 대응</span>
+        <span class="card-seq">INTRO 03 / 03</span>
+      </div>
+      <h2 class="company-title" style="font-size:1.45rem;margin-top:4px;">외국인 수급과 신규상장</h2>
+      <p class="sector-subtitle" style="margin-bottom:12px;">개미의 매매차익 vs 외국인의 배당 플레이</p>
+
+      <div class="section-box fact-box" style="padding:11px 12px;margin-bottom:10px;">
+        <div class="box-label" style="font-size:0.75rem;margin-bottom:6px;">🌐 외국인 수급의 진짜 의도</div>
+        <ul class="item-list" style="gap:6px;">
+          <li style="font-size:0.75rem;line-height:1.42;"><strong>배당 플레이와 액면 배당:</strong> 개인은 매매차익을 노리지만, 거대 외국 자본은 주가 하락 후 싸진 가격에 더 많은 주식 수를 확보해 배당 수익을 노립니다. 연속 순매수를 기대하지 마십시오.</li>
+          <li style="font-size:0.75rem;line-height:1.42;"><strong>펀드 10% 룰 왜곡:</strong> 본주(하이닉스 등) 편입 한도(10%) 제한 때문에 지주사(SK스퀘어 등)가 과도하게 오르는 수급 왜곡을 경계하십시오.</li>
+        </ul>
+      </div>
+
+      <div class="section-box risk-box" style="padding:11px 12px;">
+        <div class="box-label" style="font-size:0.75rem;margin-bottom:6px;">⚠️ 오버행·채무상환 유증 경계</div>
+        <ul class="item-list" style="gap:6px;">
+          <li style="font-size:0.75rem;line-height:1.42;"><strong>최악의 유상증자:</strong> 시설 투자가 아닌 '채무 상환(빚 갚기)' 목적 유상증자와 대주주·CB 오버행 물량은 주가의 발목을 잡습니다.</li>
+          <li style="font-size:0.75rem;line-height:1.42;"><strong>초보자의 깡통 공식:</strong> 운 좋게 한두 번 번 뒤 간이 커져 고점에서 비중을 베팅할 때 계좌가 무너집니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="verdict-banner banner-yellow" style="padding:12px 18px;">
+      <div class="verdict-status" style="font-size:0.88rem;">
+        <span class="light-indicator"></span>
+        <span>노랑 [원칙 03] : 리스크 관리와 비중 조절</span>
+      </div>
+      <p class="verdict-subtext" style="font-size:0.72rem;">고기를 잡아주길 바라지 말고, 원리를 익혀 스스로 위기를 피하는 힘을 기르십시오.</p>
+    </div>
+  </div>
+
+  <!-- ==================== 27개 기업 장표 (Npay 증권 실제 주봉 이미지 + 길게 누르기 연결) ==================== -->
+  <div id="stock-cards-container" style="display:flex; flex-direction:column; gap:44px; align-items:center;"></div>
+
+<script>
+const stocksData = [
+  // [영상 1: 26.08.28]
+  {
+    seq: "01 / 27", date: "26.08.28", name: "에코프로비엠", code: "247540",
+    sector: "[2차전지 하이니켈 양극재]",
+    facts: [
+      "<strong>삼원계 양극재 100%:</strong> 출력 중심 NCA(60~70%)와 주행거리 중심 NCM(30~40%) 주력, 삼성SDI·SK온 핵심 공급.",
+      "<strong>업황 바닥 통과 & ESS 수요:</strong> 배터리 원가의 40%를 차지하는 핵심 소재로 ESS 시장 성장에 따른 반등 시도."
+    ],
+    risks: [
+      "<strong>중국 독점과 LFP 대세:</strong> 원재료~완성차까지 수직계열화한 중국 독점 및 저렴하고 안전한 LFP 대세화로 삼원계 위축.",
+      "<strong>1.2조 대규모 유상증자:</strong> 하반기 모멘텀 부재 속 대규모 유상증자(11월 신주 상장) 부담과 북미·유럽 전기차 수요 둔화."
+    ],
+    bannerColor: "red",
+    verdictTitle: "빨강 [주의/교체] : 바닥 확인일 뿐 반등 갈 길 멀다",
+    verdictSub: "'더 나빠지지 않는다'가 '좋아진다'는 뜻은 아닙니다. 실적 개선까지 긴 시간이 필요하므로 물타기 금지."
+  },
+  {
+    seq: "02 / 27", date: "26.08.28", name: "대한해운", code: "005880",
+    sector: "[벌크선·LNG선 해상 화물 운송]",
+    facts: [
+      "<strong>전용선(CVC) 비중 70~75%:</strong> 포스코·한전·가스공사 등 우량 화주와 장기 계약으로 연료비 전가 및 안정적 이익 창출.",
+      "<strong>알짜 재무 구조:</strong> 부채비율 64% 축소, 현금성 자산 3,500억 원 보유(과거 평균의 3배). BDI 상승 및 재계약 운임 인상 수혜."
+    ],
+    risks: [
+      "<strong>철저한 무배당 기조:</strong> 막대한 현금을 쌓아두고도 선박 매입 유보 명분으로 주주환원을 외면하는 SM그룹 기조.",
+      "<strong>10년 박스권 한계:</strong> 해운업 자체의 낮은 성장성과 주주 친화 정책 부재로 주가 재평가(리레이팅) 한계."
+    ],
+    bannerColor: "red",
+    verdictTitle: "빨강 [주의/교체] : 튼튼하지만 주주환원 없는 박스권주",
+    verdictSub: "재무는 알차지만 무배당 기조가 바뀌지 않는 한 10년 박스권을 돌파하기 어렵습니다."
+  },
+  {
+    seq: "03 / 27", date: "26.08.28", name: "한라캐스트", code: "125490",
+    sector: "[마그네슘 다이캐스팅·로봇/전장 부품]",
+    facts: [
+      "<strong>고난도 마그네슘 다이캐스팅:</strong> 경량화·방열·차폐성이 뛰어난 비철금속 정밀 주조 기술. 모빌리티 매출 70%, 수주잔고 9,200억.",
+      "<strong>글로벌 AI·로봇 수주:</strong> 테슬라 추정 글로벌 AI 기업 1차 벤더 등록, 휴머노이드 및 자율주행 부품 1,200억 신규 수주."
+    ],
+    risks: [
+      "<strong>외형 성장 대비 이익 역성장:</strong> 매출 증가에도 순이익 감소('24년 123억 → '25년 103억) 및 PER 40배 수준의 높은 밸류 부담.",
+      "<strong>숫자 증명 미흡:</strong> 본업(가전·자동차) 성장성 한계 속 로봇/AI 신사업 매출이 아직 숫자로 증명되지 않음."
+    ],
+    bannerColor: "yellow",
+    verdictTitle: "노랑 [관망/실적확인] : 하반기 실적 증명 기로",
+    verdictSub: "인천 2공장 가동 이후 하반기 숫자로 증명되는지 확인이 필요합니다. 5,000원선 이탈 시 주의."
+  },
+  // [영상 2: 26.08.21]
+  {
+    seq: "04 / 27", date: "26.08.21", name: "현대차", code: "005380",
+    sector: "[글로벌 완성차 & 피지컬 AI/로보틱스]",
+    facts: [
+      "<strong>글로벌 3위 완성차 그룹:</strong> 차량(80%), 금융(15%), 기타 로템 등(5%). 연간 약 730만 대 판매 규모.",
+      "<strong>피지컬 AI 체질 개선:</strong> 보스턴다이내믹스(아틀라스) 및 엔비디아 협업을 통한 미래 로보틱스·AI 모멘텀 보유."
+    ],
+    risks: [
+      "<strong>자동차 본업 침체 & 중국 공세:</strong> 글로벌·내수 판매 감소세 및 원재료부터 수직계열화한 중국 BYD 저가 공세에 열위.",
+      "<strong>기대치 과도 선반영:</strong> 아직 돈이 안 되는 로봇 기대로 주가가 4배 급등. 더 거대한 호재 없이는 추가 상승 둔화."
+    ],
+    bannerColor: "yellow",
+    verdictTitle: "노랑 [관망/실적확인] : 기대감 선반영 후 숨고르기",
+    verdictSub: "피지컬 AI의 가시적 성과가 나올 때까지 성급한 추격 매수 및 물타기를 자제하십시오."
+  },
+  {
+    seq: "05 / 27", date: "26.08.21", name: "한국타이어앤테크놀로지", code: "161390",
+    sector: "[글로벌 타이어 & 차량 열관리(한온시스템)]",
+    facts: [
+      "<strong>타이어·열관리 50:50 구조:</strong> 한온시스템 편입으로 연매출 21조 원 도약. 고인치 타이어 및 포르쉐 전용 공급 등 기술력 입증.",
+      "<strong>한온시스템 턴어라운드 & 저평가:</strong> 유럽 중국산 반덤핑 관세 반사이익, 경쟁사(브리지스톤·미쉐린) 대비 시총·ROE 저평가."
+    ],
+    risks: [
+      "<strong>인수 부담 및 이익률 희석:</strong> 한온시스템 인수 삼각비(연 1,100억) 발생으로 영업이익률 하락(18% → 9%대).",
+      "<strong>원가 상승 & 폭발적 성장 부재:</strong> 합성고무·카본블랙 원가 부담과 전통 제조업 특유의 완만한 주가 탄력."
+    ],
+    bannerColor: "green",
+    verdictTitle: "초록 [긍정/기대] : 안정적 실적과 배당 매력의 가치주",
+    verdictSub: "드라마틱한 급등주보다는 한온시스템 턴어라운드와 저평가·배당 매력을 보고 안정적으로 접근할 종목."
+  },
+  {
+    seq: "06 / 27", date: "26.08.21", name: "선진뷰티사이언스", code: "086710",
+    sector: "[자외선 차단·화장품 원료 & OEM/ODM]",
+    facts: [
+      "<strong>수출 비중 80~85% 원료 기업:</strong> 마이크로비드(55%), 자외선 차단 소재(35%), 스킨케어(10%). 아시아 최초 미국 FDA 실사 통과.",
+      "<strong>선케어 구조적 성장 & 배당 확대:</strong> 글로벌 선케어 시장 확대 및 배당성향 6배 상향 등 주주환원 강화."
+    ],
+    risks: [
+      "<strong>외형 성장 속 이익 급감:</strong> 5년 연속 최대 매출에도 OEM/ODM 신사업 고정비·마케팅비 증가로 영업이익 40% 이상 감소.",
+      "<strong>신공장 가동 지연 & 포화 시장:</strong> 254억 투입 신공장 물량 공급 지연 및 이미 포화된 국내 화장품 OEM 시장 경쟁."
+    ],
+    bannerColor: "red",
+    verdictTitle: "빨강 [주의/교체] : 이익 역성장과 신사업 불확실성",
+    verdictSub: "하반기 실제 숫자로 이익 턴어라운드가 증명되기 전까지는 추세 전환이 어렵습니다."
+  },
+  // [영상 3: 26.08.14]
+  {
+    seq: "07 / 27", date: "26.08.14", name: "카카오뱅크", code: "323410",
+    sector: "[국내 1위 인터넷전문은행]",
+    facts: [
+      "<strong>압도적 플랫폼 트래픽:</strong> MAU 2,050만 명, 수신 70조·여신 48조 원으로 인터넷은행 점유율 55~60% 확보.",
+      "<strong>수수료·광고 고성장 & 해외 진출:</strong> 대출 비교·광고 수익 호조로 순이익 컨센서스 상회. 인니 슈퍼뱅크 흑자 상장 성공."
+    ],
+    risks: [
+      "<strong>이자 수익 편중(90%) & 규제:</strong> 시중은행 대비 차별화 한계 및 국내 가계대출 규제로 인한 내수 성장 정체.",
+      "<strong>해외 초기 단계:</strong> 인니 외 태국 가상은행 등 해외 신사업의 실질적 이익 기여까지는 시간 소요."
+    ],
+    bannerColor: "green",
+    verdictTitle: "초록 [긍정/기대] : 4년 바닥 다진 탄탄한 지지대, 홀딩 유효",
+    verdictSub: "견조한 실적 위에서 4년간 강력한 하방 지지대를 형성했습니다. 해외 성과 가시화 시 반등 여력 보유."
+  },
+  {
+    seq: "08 / 27", date: "26.08.14", name: "한전기술", code: "052690",
+    sector: "[원전 종합 설계 & 원자로 계통 설계]",
+    facts: [
+      "<strong>세계 유일 원전 설계 독점력:</strong> 원전 종합 설계(70%)와 핵심 심장부인 원자로 계통 설계(NSSS, 22%)를 동시 수행하는 유일 기업.",
+      "<strong>글로벌 원전 수주 확대:</strong> AI 데이터센터 전력난에 따른 체코·UAE 후속 원전 및 국내 대형원전·SMR 설계 수혜."
+    ],
+    risks: [
+      "<strong>SMR 상용화 시차 괴리:</strong> 실제 SMR 상용화는 2033~2035년 이후인데 시장이 과도하게 10년 뒤 재료를 선반영.",
+      "<strong>공정률에 따른 실적 변동성:</strong> 분기별 매출·영업이익 들쑥날쑥함 및 단기 급등 후 매물 소화 시간 필요."
+    ],
+    bannerColor: "yellow",
+    verdictTitle: "노랑 [관망/실적확인] : 긴 호흡 필요, 급하게 서두를 필요 없음",
+    verdictSub: "중장기 원전 방향성은 유효하나 급등 매물 소화와 바닥 지지 확인 후 천천히 접근하십시오."
+  },
+  {
+    seq: "09 / 27", date: "26.08.14", name: "티앤알바이오팹", code: "246710",
+    sector: "[3D 바이오프린팅·재생의학 & 화장품]",
+    facts: [
+      "<strong>독보적 재생의학 기술 스토리:</strong> 생분해성 인공뼈 지지체(4등급 허가, 국내외 병원 공급) 및 오가노이드·심근세포 치료제 개발.",
+      "<strong>자회사 캐시카우 확보:</strong> 동결건조 화장품 OEM '블리스팩' 인수로 연매출 50억 → 270억 원대로 외형 확대."
+    ],
+    risks: [
+      "<strong>만성 적자 & 최악의 채무상환 유증:</strong> 연간 90~100억 원대 영업적자 지속 및 지난해 280억 유상증자 자금을 '채무 상환'에 사용.",
+      "<strong>상용화 장기화 & 상폐 제도 리스크:</strong> 전임상 단계 신약의 긴 수익화 기간 및 저시총·적자 기업 퇴출 요건 강화 주의."
+    ],
+    bannerColor: "yellow",
+    verdictTitle: "노랑 [관망/실적확인] : 좋은 스토리, 그러나 화장품 흑자 전환 필수",
+    verdictSub: "가격 부담은 낮아졌으나 자회사 화장품 사업의 실질적인 흑자 전환 여부를 먼저 확인해야 합니다."
+  },
+  // [영상 4: 26.08.07]
+  {
+    seq: "10 / 27", date: "26.08.07", name: "네이버 (NAVER)", code: "035420",
+    sector: "[국내 1위 인터넷·AI·핀테크 플랫폼]",
+    facts: [
+      "<strong>검색-커머스-핀테크 락인 생태계:</strong> 네이버 플랫폼(55%), 글로벌 도전(30%), 파이낸셜(15%). 올해 매출 13조·영업이익 2.3조 전망.",
+      "<strong>신성장 돌파구 점화:</strong> 엔비디아 1.5조 지분 투자(소버린 AI 팩토리 동맹) 및 두나무(업비트) 결합·파이낸셜 IPO 추진."
+    ],
+    risks: [
+      "<strong>장기 소외와 기대치 하락:</strong> 유튜브·인스타 등 글로벌 플랫폼 공세로 10년간 실질적 주가 박스권 정체.",
+      "<strong>심사 지연 변수:</strong> 공정위 기업결합 심사 연말 연기 및 AI 팩토리 실질 수익화까지의 시간 소요."
+    ],
+    bannerColor: "green",
+    verdictTitle: "초록 [긍정/기대] : 10년 소외 끝, AI 동맹·두나무 모멘텀 보유",
+    verdictSub: "실적은 2배 늘고 주가는 눌려온 구간에서 새로운 성장 동력을 장착했습니다. 시간은 걸리나 홀딩 유효."
+  },
+  {
+    seq: "11 / 27", date: "26.08.07", name: "부광약품", code: "003000",
+    sector: "[제네릭 의약품 & CNS/신약 R&D]",
+    facts: [
+      "<strong>안정적 캐시카우 & CNS 성장:</strong> 레가론·훼로바·씬지로이드 등 자체 제품(80%) 기반. 조현병·불면증 등 CNS 처방 30% 급증.",
+      "<strong>신약 파이프라인 옵션:</strong> 자회사 콘테라파마 RNA 플랫폼(룬드백 협약) 및 파킨슨병 아침무동증 치료제(CP-012) 임상 2상 진입."
+    ],
+    risks: [
+      "<strong>제네릭 본업 한계 & 신약 실패 이력:</strong> 과거 코로나·파킨슨병 임상 실패 이력 및 대주주(OCI)의 보수적 CMO 위주 자금 집행.",
+      "<strong>밸류 가불 후유증:</strong> 과거 신약 기대로 밸류를 미리 당겨 쓴 탓에 실적 흑자 전환에도 탄력 부족 및 신약 극초기 단계."
+    ],
+    bannerColor: "yellow",
+    verdictTitle: "노랑 [관망/실적확인] : 신약 임상 성과 가시화까지 관망",
+    verdictSub: "단순 저평가만으로 접근하기보다 CP-012 임상 2상 등 구체적인 신약 뉴스가 나올 때 관심을 가지십시오."
+  },
+  {
+    seq: "12 / 27", date: "26.08.07", name: "영원무역", code: "111770",
+    sector: "[글로벌 톱티어 아웃도어 OEM/ODM]",
+    facts: [
+      "<strong>압도적 제조·수직계열화 경쟁력:</strong> 노스페이스·룰루레몬·파타고니아 등 글로벌 40개 브랜드 공급. 방글라데시 초대형 생산단지 보유.",
+      "<strong>실적 고성장 & 행동주의 펀드:</strong> 유럽 비중(40%)으로 미국 관세 방어 우위, 내년 PER 6~7배. 쿼드자산운용 주주서한(환원율 70% 요구)."
+    ],
+    risks: [
+      "<strong>자회사 스캇(자전거) 적자:</strong> 스위스 프리미엄 자전거 자회사(매출 30%)의 업황 부진 및 대규모 영업손실 부담.",
+      "<strong>지배구조 불확실성:</strong> 오너 일가 내부거래 문제 및 주주서한 요구사항이 실제 주주환원 정책으로 관철될지 여부."
+    ],
+    bannerColor: "green",
+    verdictTitle: "초록 [긍정/기대] : 탄탄한 실적 성장 + 주주환원 이슈화 기대",
+    verdictSub: "동종 업계 대비 관세 방어력과 밸류 매력이 뛰어납니다. 자회사 적자 축소 및 주주서한 진행 시 추가 상승 여력."
+  },
+  // [영상 5: 26.07.31]
+  {
+    seq: "13 / 27", date: "26.07.31", name: "에스엠 (SM)", code: "041510",
+    sector: "[K-팝 엔터테인먼트 & 팬 플랫폼]",
+    facts: [
+      "<strong>다각화된 IP 수익 모델:</strong> MD·라이선싱(30~35%), 음반·음원(25~30%), 공연(20~25%), 매니지먼트(10~15%).",
+      "<strong>고마진 자회사 디어유(버블):</strong> 구독료 기반 플랫폼(지분 45%) 및 에스파 등 안정적 실적 창출, 충분한 주가 가격 조정 완료."
+    ],
+    risks: [
+      "<strong>메가 IP 부재 & 팬덤 성장률 둔화:</strong> BTS·블랙핑크급 초대형 메가 IP 부재 및 K-팝 글로벌 팬덤 성장률 정체.",
+      "<strong>신인 성공 불확실성:</strong> 치열해진 아이돌 시장 속 차기 신인 그룹의 흥행 여부 검증 필요."
+    ],
+    bannerColor: "green",
+    verdictTitle: "초록 [긍정/기대] : 하방 지지 확보 & 한한령 해제 모멘텀",
+    verdictSub: "실적 규모 대비 주가가 충분히 내려와 하방이 단단합니다. 보유자는 버틸 만한 자리이며 추가 하락 시 분할 접근 유효."
+  },
+  {
+    seq: "14 / 27", date: "26.07.31", name: "어보브반도체", code: "102120",
+    sector: "[가전용 MCU 팹리스 & 후공정(윈팩)]",
+    facts: [
+      "<strong>국내 가전용 MCU 1위:</strong> 가전제품 두뇌 역할 비메모리 칩 설계(삼성·LG·샤오미 공급) 및 자회사 윈팩을 통한 후공정 수직계열화.",
+      "<strong>온디바이스·온센서 AI 테마:</strong> 초저전력 MCU 기술 기반으로 이미지센서 AI 칩 테마 부각 및 올해 흑자 전환 회복세."
+    ],
+    risks: [
+      "<strong>가전 본업 저성장 & 중국 저가 공세:</strong> 매출의 절반인 가전 산업의 성장 정체 및 중국 저가 MCU 업체들의 점유율 침투.",
+      "<strong>테마성 한계:</strong> 온디바이스·온센서 AI가 아직 실질적인 대규모 매출 숫자로 연결되지 못함."
+    ],
+    bannerColor: "red",
+    verdictTitle: "빨강 [주의/교체] : '반도체' 이름에 속지 말아야 할 저성장주",
+    verdictSub: "AI 반도체 호황과 거리가 먼 가전 중심 구조입니다. AI 칩 실제 매출이 찍히기 전까지는 보수적 대응 권고."
+  },
+  {
+    seq: "15 / 27", date: "26.07.31", name: "지에프아이", code: "493330",
+    sector: "[2차전지·ESS 마이크로 소화캡슐]",
+    facts: [
+      "<strong>무전원 자동 소화캡슐 원천기술:</strong> 100~120℃ 도달 시 자동 분사해 초기 화재 및 열폭주 차단(오작동 0%, 배선 불필요).",
+      "<strong>삼성SDI 독점적 파트너십 & 고성장:</strong> ESS용 DI키트(매출 50%) 전량 탑재. 올해 매출 700억·영업이익 110~120억 급성장 전망."
+    ],
+    risks: [
+      "<strong>신규 상장 수급 패턴:</strong> 상장 후 보호예수 해제 등 잠재 매도 물량 출회 여부 체크 필요.",
+      "<strong>차트 추세 전환 확인:</strong> 상장 후 하락 추세를 멈추고 확실히 돌려세우는 기술적 확인 과정 필요."
+    ],
+    bannerColor: "green",
+    verdictTitle: "초록 [긍정/기대] : AI 데이터센터·ESS 확대의 확실한 수혜주",
+    verdictSub: "실적이 가파르게 성장하고 내년 LFP용 제품까지 확대됩니다. 신규상장 수급 안정 시 반등 기대감 유효."
+  },
+  // [영상 6: 26.07.24]
+  {
+    seq: "16 / 27", date: "26.07.24", name: "SK스퀘어", code: "402340",
+    sector: "[SK그룹 반도체·ICT 중간지주사]",
+    facts: [
+      "<strong>SK하이닉스 지분 20.5% 보유:</strong> 자회사 지분 가치의 98%가 하이닉스. 하이닉스 실적 폭증에 따른 막대한 지분법 이익 발생.",
+      "<strong>적극적 주주환원:</strong> 경상수익 30% 이상 환원 공표, 1,000억 자사주 매입·소각 및 2,000억 규모 배당 실행."
+    ],
+    risks: [
+      "<strong>10% 룰 수급 왜곡의 역풍:</strong> 펀드의 하이닉스 10% 한도 제한 때문에 본주(3배)보다 더 오른(4.5배) 수급 이벤트 거품.",
+      "<strong>기타 자회사 부진 & 하락 갭 부재:</strong> 티맵 등 적자 지속 및 급락 과정에서 반등 약속인 '상승 갭' 없이 밀린 위험 신호."
+    ],
+    bannerColor: "red",
+    verdictTitle: "빨강 [주의/교체] : D램 상승률 둔화 & 중국 메모리 추격 경계",
+    verdictSub: "수급 이벤트로 과도하게 오른 만큼 반도체 피크아웃 논란 시 충격이 큽니다. 빅테크 실적·컨콜 확인 필수."
+  },
+  {
+    seq: "17 / 27", date: "26.07.24", name: "노바렉스", code: "194700",
+    sector: "[국내 1위 건강기능식품 OEM/ODM]",
+    facts: [
+      "<strong>개별인정형 원료 국내 최다(48건):</strong> 독점 원료 특허 기반 단가 협상력 우위. 올해 매출 4,700억·영업이익 530억 견조한 실적.",
+      "<strong>오송 2공장 증설:</strong> 완공 시 생산 캐파 매출 기준 8,000억~1조 원으로 약 2배 확장."
+    ],
+    risks: [
+      "<strong>성장률 둔화 & 수급 소외:</strong> 외형은 커지나 성장 기울기 둔화로 주가 하락. 성장주 위주 시장에서 가치주 수급 공백.",
+      "<strong>공급 과잉 우려:</strong> 경쟁사(코스맥스 등) 동시 증설 가동으로 2020~21년과 같은 단가 경쟁·수익성 악화 재연 가능성."
+    ],
+    bannerColor: "red",
+    verdictTitle: "빨강 [주의/교체] : 저평가 매력보다 공급과잉 리스크 경계",
+    verdictSub: "당장 싸 보이지만 업계 증설 물량이 쏟아질 때 오히려 더 위험해질 수 있어 정리를 권고합니다."
+  },
+  {
+    seq: "18 / 27", date: "26.07.24", name: "티엘비 (TLB)", code: "356860",
+    sector: "[메모리 모듈·SOCAMM·CXL용 PCB]",
+    facts: [
+      "<strong>차세대 AI 기판 과점 기업:</strong> 심텍과 함께 국내 양대 메모리 모듈 PCB 강자. 엔비디아 SOCAMM 및 삼성 CXL 3.1 핵심 수혜.",
+      "<strong>폭발적 이익 성장:</strong> 영업이익 '24년 30억 → '25년 260억 → 올해 550억 → 내년 800억 전망. 모건스탠리 5% 이상 지분 보유."
+    ],
+    risks: [
+      "<strong>메모리 3사 의존도 100%:</strong> 삼성·하이닉스·마이크론이 설비투자(캐파) 속도를 조절할 경우 직격탄을 맞는 구조.",
+      "<strong>1,300억 유상증자 & 증설 타이밍:</strong> 베트남 2공장 완공 시점에 반도체 사이클이 꺾여 있을 경우 고정비 부담 리스크."
+    ],
+    bannerColor: "red",
+    verdictTitle: "빨강 [주의/교체] : 걸림돌 많은 고점 구간, 보수적 대응",
+    verdictSub: "사업 내용은 훌륭하나 반도체 피크아웃 논란과 증설 타이밍 리스크, 비싼 주가 위치가 부담스럽습니다."
+  },
+  // [영상 7: 26.07.17]
+  {
+    seq: "19 / 27", date: "26.07.17", name: "한미약품", code: "128940",
+    sector: "[R&D 중심 제약 & 비만/MASH 신약]",
+    facts: [
+      "<strong>업계 최고 수익성(OPM 16~17%):</strong> 자체 개발 개량신약(아모잘탄·로수젯 등) 비중 90%로 원외처방 7년 연속 1위.",
+      "<strong>강력한 비만·대사 파이프라인:</strong> 한국인 맞춤형 비만신약 출시, 근육증가형 비만약 및 릴리 1.9조 기술수출(반환의무 없는 1,290억) 성과."
+    ],
+    risks: [
+      "<strong>글로벌 비만약 대비 효능 열위:</strong> 1차 비만신약 감량률(9.75%)이 마운자로(20%)·위고비(15%) 대비 낮아 시장 점유율 경쟁 필요.",
+      "<strong>경영권 분쟁 소강:</strong> 모녀 측 지분 40% 확보로 과거 대비 지분 경쟁 강도 약화 및 바이오 섹터 수급 조정."
+    ],
+    bannerColor: "green",
+    verdictTitle: "초록 [긍정/기대] : 탄탄한 본업 이익 위에 신약 옵션 탑재",
+    verdictSub: "중장기 펀더멘털과 R&D 경쟁력이 우수합니다. 단기 조정 시 매도보다 중장기 보유(홀딩) 전략이 유리합니다."
+  },
+  {
+    seq: "20 / 27", date: "26.07.17", name: "우진엔텍", code: "457550",
+    sector: "[원자력·화력 발전소 계측제어 정비]",
+    facts: [
+      "<strong>13년 연속 무역성장 안정성:</strong> 기술인력 비중 91%. 한수원 대상 시운전·경상정비·계획예방정비 전 주기 수행(평균 OPM 13%).",
+      "<strong>신규 원전 완공 수혜:</strong> 새울 3·4호기 완공 및 원전 기수 확대에 따른 장기 정비 풀 증가, 무차입에 가까운 재무 구조."
+    ],
+    risks: [
+      "<strong>원전 해체 타임라인 과장:</strong> 실제 해체 시장 진출은 2028년 이후, 고리 1호기 완전 철거는 2035~2037년까지 걸리는 초장기 사업.",
+      "<strong>느린 이익 성장 & 주도주 한계:</strong> 연 순이익 50억 원대 대비 시총 1,300억 원 수준으로 가파른 성장성 부족."
+    ],
+    bannerColor: "red",
+    verdictTitle: "빨강 [주의/교체] : 성장 기울기 완만한 종목, 종목 교체 권고",
+    verdictSub: "10년 뒤 해체 테마를 당겨 쓴 차트 착시에 속지 마십시오. 주가는 결국 가파른 성장률에 반응합니다."
+  },
+  {
+    seq: "21 / 27", date: "26.07.17", name: "LB세미콘", code: "061970",
+    sector: "[디스플레이 구동칩(DDI) 후공정(OSAT)]",
+    facts: [
+      "<strong>DDI 범핑·테스트 전문 기업:</strong> LX세미콘 주력 고객사. LB루셈 합병으로 백그라인딩·COF까지 일괄 공정 수행.",
+      "<strong>3년 만의 흑자 전환 & 체질 개선:</strong> OLED용 고부가 물량 증가 및 비DDI(전력반도체 등) 비중 확대로 올해 1분기 흑자 전환 성공."
+    ],
+    risks: [
+      "<strong>500억 유상증자 & 긴 투자 회수:</strong> 차입금 3,000억 부담 속 비DDI 설비 투자를 위한 유상증자 단행, 실제 매출 가시화는 2028년 전망.",
+      "<strong>전통 디스플레이 업황 한계:</strong> 여전히 DDI 매출 비중(70~80%)이 높아 폭발적 외형 성장은 제한적."
+    ],
+    bannerColor: "green",
+    verdictTitle: "초록 [긍정/기대] : 최악의 고비 통과, 2년 바닥 다진 턴어라운드",
+    verdictSub: "흑자 전환과 비DDI 확대로 최악의 국면을 지났습니다. 현재 가격대에서는 매도보다 홀딩이 유리합니다."
+  },
+  // [영상 8: 26.07.10]
+  {
+    seq: "22 / 27", date: "26.07.10", name: "한화오션", code: "042660",
+    sector: "[LNG운반선·특수선(잠수함)·해양플랜트]",
+    facts: [
+      "<strong>고부가 LNG선 & 미국 방산 진출:</strong> 수주잔고 48조 원, 고선가 수주 반영으로 올해 영업이익 1.8조 흑자 확대. 필리조선소 인수로 미 해군 MRO 수주.",
+      "<strong>탑헤비 계약 전환:</strong> 3~4년치 도크 포화로 선별 수주 및 선수금 비중을 높인 유리한 계약 구조 정착."
+    ],
+    risks: [
+      "<strong>도크 물리적 한계(실적 상단 막힘):</strong> 도크가 꽉 차 있어 건조 척수를 획기적으로 늘릴 수 없는 구조적 상한선 존재.",
+      "<strong>방산 견제 & 산업은행 오버행:</strong> 캐나다 잠수함 수주 실패 등 서구권 견제 심화, 산업은행 지분 15% 잠재 매물 및 호재 선반영."
+    ],
+    bannerColor: "red",
+    verdictTitle: "빨강 [주의/교체] : 호재 선반영 완료, 최소 1~3년 기간 조정",
+    verdictSub: "조방원 열풍과 마스가 기대감이 모두 반영된 꼭지 이후 구간입니다. 물릴 경우 장기간 고생할 수 있습니다."
+  },
+  {
+    seq: "23 / 27", date: "26.07.10", name: "에스티아이 (STI)", code: "039440",
+    sector: "[반도체 중앙약품공급장치(CCSS)]",
+    facts: [
+      "<strong>반도체 인프라 장비 핵심 기업:</strong> 신규 팹 건설 시 가장 먼저 깔리는 CCSS(매출 90%) 주력. 삼성·하이닉스·마이크론 3사 공급.",
+      "<strong>하반기 실적 급증 전망:</strong> 삼성 테일러·하이닉스 용인 인프라 투자 본격화로 올해 매출 약 2배, 영업이익 300% 이상 성장 기대."
+    ],
+    risks: [
+      "<strong>인프라 배관 장비의 낮은 밸류 한계:</strong> 전공정 핵심 장비와 달리 공정 미세화에 따른 구조적 탑재량 증가가 없는 낮은 기술 난이도.",
+      "<strong>선행 발주 선반영:</strong> 팹 건설 최선단에 위치해 발주 기대감이 주가에 먼저 반영되는 특성(싼 PER 착시 주의)."
+    ],
+    bannerColor: "yellow",
+    verdictTitle: "노랑 [관망/실적확인] : 싸 보이지만 폭발적 멀티플 부여 한계",
+    verdictSub: "전공정 장비주와 같은 높은 밸류를 받기 어려운 인프라 설비주입니다. 저PER에 현혹된 추격 매수 주의."
+  },
+  {
+    seq: "24 / 27", date: "26.07.10", name: "코스맥스", code: "192820",
+    sector: "[글로벌 1위 화장품 ODM]",
+    facts: [
+      "<strong>세계 1위 화장품 ODM 지배력:</strong> 전 직원 30%가 R&D 인력, 글로벌 인증 완비. 올해 매출 2.7조·영업이익 2,300억 사상 최대 경신 전망.",
+      "<strong>인디 브랜드 폭발적 수혜:</strong> 상위 20개 거래처 중 인디 비중 70%, 연매출 1,000억 이상 메가 인디 고객사 42개로 급증."
+    ],
+    risks: [
+      "<strong>다품종 소량 생산 효율 저하:</strong> 중소 고객사 급증으로 인한 생산 효율성 저하 및 미국 법인 적자 불확실성.",
+      "<strong>미국 관세 & 중국 저가 공세:</strong> 미국의 추가 관세 리스크 및 동남아·국내 시장 내 중국산 저가 화장품 유입."
+    ],
+    bannerColor: "green",
+    verdictTitle: "초록 [긍정/기대] : 경쟁사 대비 저평가, 수출 호조 반등 기대",
+    verdictSub: "순수 ODM 매출이 한국콜마보다 1조 원 크지만 주가는 과도하게 눌려 있습니다. 가격 부담 없는 회복 구간."
+  },
+  // [영상 9: 26.07.03]
+  {
+    seq: "25 / 27", date: "26.07.03", name: "SK텔레콤", code: "017670",
+    sector: "[국내 1위 유무선 통신 & AI 데이터센터]",
+    facts: [
+      "<strong>안정적 통신 캐시카우:</strong> 무선(75%)·유선(20%) 기반 점유율 39% 1위. 올해는 작년 유심 유출 기저효과로 영업이익 큰 폭 회복.",
+      "<strong>AI 신사업 재평가:</strong> 앤트로픽 지분 가치(2~3조 평가, 30배 수익), 람다 협업 GPU 구독 및 엔비디아 AI 팩토리 협력 추진."
+    ],
+    risks: [
+      "<strong>젠슨 황 이벤트 이후 급등락:</strong> 6월 엔비디아 협업 발표로 통신주 문법을 깨고 급등했으나, 단기 과열 후 반토막 급락.",
+      "<strong>AI 실질 실적 시차:</strong> AI 데이터센터·팩토리가 당장 의미 있는 이익으로 찍히기까지 시간 소요(성장주 착시 주의)."
+    ],
+    bannerColor: "red",
+    verdictTitle: "빨강 [주의/교체] : 통신주를 성장주로 과대평가한 후유증",
+    verdictSub: "고점 추격 개인 매물 후유증이 큽니다. 반등 시 미련을 줄이고 현금화하는 전략이 유리합니다."
+  },
+  {
+    seq: "26 / 27", date: "26.07.03", name: "파크시스템스", code: "140860",
+    sector: "[세계 1위 나노 계측 원자현미경(AFM)]",
+    facts: [
+      "<strong>세계 유일 완전 비접촉 원자현미경:</strong> 시료 손상 없이 수천만 배율 계측(글로벌 점유율 22% 1위, 수출 90%).",
+      "<strong>반도체 미세화 & 패키징 수혜:</strong> 가동률 95% 풀가동(1,000억 BW로 증설). AI 패키징 계측 신장비(NX-TSH) 메이저 파운드리 투입."
+    ],
+    risks: [
+      "<strong>안 오른 차트의 착시:</strong> 올해 멈춰 보이지만 2020년 5만 원 미만에서 30만 원까지 6~7배 이미 장기 상승한 상태.",
+      "<strong>높은 밸류 & 낮은 레버리지:</strong> 영업이익 560억 대비 시총 1.7조 원 부담, 호황기 폭발적 수급 탄력 부족."
+    ],
+    bannerColor: "red",
+    verdictTitle: "빨강 [주의/교체] : 기술력은 최고이나 비싼 밸류·탄력 둔화",
+    verdictSub: "훌륭한 기업이지만 이미 수년간 많이 올랐고 밸류 부담이 존재합니다. 비중 축소 및 교체를 권고합니다."
+  },
+  {
+    seq: "27 / 27", date: "26.07.03", name: "코오롱생명과학", code: "102940",
+    sector: "[원료의약품·항균소재 & 인보사(TG-C)]",
+    facts: [
+      "<strong>케미칼(95%) 안정 매출:</strong> 일본 수출 중심 원료의약품 및 항균방부제(크린바이오), 차세대 동박적층판 소재(mPPO) 공급.",
+      "<strong>인보사(TG-C) 임상 3상 모멘텀:</strong> 코오롱티슈진 지분 9% 보유 및 국내·아시아·아프리카 판권 보유. 미국 임상 3상 추적관찰 종료 임박."
+    ],
+    risks: [
+      "<strong>핵심 판권 열위:</strong> 진짜 돈이 되는 미국·유럽 판권은 코오롱티슈진이 보유해 주가 탄력성 열위(지주사 격 할인).",
+      "<strong>임상 결과의 극단적 양면성:</strong> 3상 발표 임박 구간으로 성공 시 급등, 실패 시 폭락하는 예측 불가의 고위험 베팅 영역."
+    ],
+    bannerColor: "yellow",
+    verdictTitle: "노랑 [관망/실적확인] : 예측 불가 임상 3상 발표 직전 구간",
+    verdictSub: "결과를 누구도 미리 알 수 없는 임상 3상 이벤트 구간입니다. 감당 가능한 비중이 아니라면 리스크 관리가 우선입니다."
+  }
+];
+
+const container = document.getElementById("stock-cards-container");
+
+stocksData.forEach((s, idx) => {
+  // Npay 증권 공식 주봉 차트 이미지 CDN 및 종목 차트 상세 페이지 URL
+  const npayChartImgUrl = `https://ssl.pstatic.net/imgfinance/chart/item/candle/week/${s.code}.png`;
+  const npayStockPageUrl = `https://m.stock.naver.com/domestic/stock/${s.code}/chart`;
+
+  const card = document.createElement("div");
+  card.className = "card-frame";
+  card.innerHTML = `
+    <div class="card-inner">
+      <div class="top-meta-row">
+        <span class="upload-date-badge">📅 ${s.date}</span>
+        <span class="card-seq">${s.seq}</span>
+      </div>
+      <h2 class="company-title">${s.name}<span class="ticker-code">${s.code}</span></h2>
+      <p class="sector-subtitle">${s.sector}</p>
+
+      <div class="section-box fact-box">
+        <div class="box-label">🔍 핵심 사업 구조</div>
+        <ul class="item-list">
+          ${s.facts.map(f => `<li>${f}</li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="section-box risk-box">
+        <div class="box-label">⚠️ 핵심 리스크</div>
+        <ul class="item-list">
+          ${s.risks.map(r => `<li>${r}</li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="chart-box" data-url="${npayStockPageUrl}">
+        <div class="chart-header">
+          <span class="chart-title"><span class="npay-badge">Npay 증권</span> 실제 주봉 차트</span>
+          <a href="${npayStockPageUrl}" target="_blank" rel="noopener noreferrer" class="long-press-hint">길게 눌러 차트 이동 ↗</a>
+        </div>
+        <a href="${npayStockPageUrl}" target="_blank" rel="noopener noreferrer" class="chart-img-link" title="길게 누르면 Npay 증권 차트로 이동합니다">
+          <img
+            src="${npayChartImgUrl}"
+            alt="${s.name}(${s.code}) Npay 증권 주봉 차트"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/${s.code}.png';"
+          />
+          <div class="press-progress-bar"></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="verdict-banner banner-${s.bannerColor}">
+      <div class="verdict-status">
+        <span class="light-indicator"></span>
+        <span>${s.verdictTitle}</span>
+      </div>
+      <p class="verdict-subtext">${s.verdictSub}</p>
+    </div>
+  `;
+  container.appendChild(card);
+
+  // 길게 누르기(Long-Press, 550ms) 이벤트 핸들러: 모바일 터치 & 데스크톱 마우스 모두 지원
+  const chartBox = card.querySelector(".chart-box");
+  const linkEl = card.querySelector(".chart-img-link");
+  let pressTimer = null;
+  let longPressed = false;
+
+  const startPress = (e) => {
+    if (e.button && e.button !== 0) return;
+    longPressed = false;
+    chartBox.classList.add("pressing");
+    pressTimer = setTimeout(() => {
+      longPressed = true;
+      chartBox.classList.remove("pressing");
+      window.open(npayStockPageUrl, "_blank", "noopener,noreferrer");
+    }, 550);
+  };
+
+  const cancelPress = () => {
+    clearTimeout(pressTimer);
+    chartBox.classList.remove("pressing");
+  };
+
+  linkEl.addEventListener("touchstart", startPress, { passive: true });
+  linkEl.addEventListener("touchend", cancelPress);
+  linkEl.addEventListener("touchmove", cancelPress);
+  linkEl.addEventListener("touchcancel", cancelPress);
+
+  linkEl.addEventListener("mousedown", startPress);
+  linkEl.addEventListener("mouseup", cancelPress);
+  linkEl.addEventListener("mouseleave", cancelPress);
+
+  linkEl.addEventListener("click", (e) => {
+    if (longPressed) {
+      e.preventDefault();
+      longPressed = false;
+    }
+  });
+});
+</script>
+</body>
+</html>

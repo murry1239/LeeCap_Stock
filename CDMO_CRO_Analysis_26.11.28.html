@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>글로벌 7대 핵심 CDMO·CRDMO 및 대형 CRO 심층 분석 리포트</title>
+    <style>
+        :root {
+            --primary: #0f2942;
+            --primary-light: #1e4b7a;
+            --accent: #0066cc;
+            --accent-bg: #eef5fc;
+            --success: #0d7a43;
+            --success-bg: #eaf7f0;
+            --warning: #b45309;
+            --warning-bg: #fef3c7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --radius: 14px;
+            --shadow: 0 2px 10px rgba(15, 41, 66, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Pretendard", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 48px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: #ffffff;
+            padding: 28px 18px 24px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 4px 16px rgba(15, 41, 66, 0.15);
+        }
+
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .badge-top {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            color: #e0f2fe;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        /* Sticky Filter Nav */
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(244, 246, 249, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 2px 6px rgba(15, 41, 66, 0.2);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 16px 14px;
+        }
+
+        .section-block {
+            margin-bottom: 28px;
+        }
+
+        .section-block.hidden {
+            display: none;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-desc {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        /* Summary KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 680px) {
+            .kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            header h1 {
+                font-size: 26px;
+            }
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 14px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .kpi-value {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .kpi-sub {
+            font-size: 11.5px;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Visual Bar Chart Card */
+        .chart-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .bar-row {
+            margin-bottom: 12px;
+        }
+
+        .bar-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .bar-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--accent), #38bdf8);
+        }
+
+        .bar-fill.profit {
+            background: linear-gradient(90deg, #059669, #34d399);
+        }
+
+        .bar-fill.warn {
+            background: linear-gradient(90deg, #d97706, #fbbf24);
+        }
+
+        /* Responsive Table */
+        .table-wrap {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+            font-size: 13.5px;
+        }
+
+        th, td {
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--primary);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .sticky-col {
+            position: sticky;
+            left: 0;
+            background: #ffffff;
+            font-weight: 700;
+            color: var(--primary);
+            z-index: 2;
+            border-right: 1px solid var(--border);
+        }
+
+        th.sticky-col {
+            background: #f8fafc;
+            z-index: 3;
+        }
+
+        .scroll-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: right;
+            margin-bottom: 6px;
+        }
+
+        /* Company Deep-Dive Cards */
+        .company-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .company-name {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .company-meta {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .ticker-badge {
+            background: var(--accent-bg);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 12px;
+            padding: 4px 9px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .metric-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            background: #f8fafc;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .m-item span {
+            display: block;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .m-item strong {
+            font-size: 14px;
+            color: var(--primary);
+        }
+
+        .detail-block {
+            margin-bottom: 12px;
+        }
+
+        .detail-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+
+        .lbl-struct { background: #e0e7ff; color: #3730a3; }
+        .lbl-rev { background: #e0f2fe; color: #0369a1; }
+        .lbl-margin { background: #dcfce7; color: #15803d; }
+        .lbl-warn { background: #fef3c7; color: #b45309; }
+
+        .detail-text {
+            font-size: 13.8px;
+            color: #374151;
+            line-height: 1.58;
+        }
+
+        .detail-text ul {
+            padding-left: 18px;
+            margin-top: 4px;
+        }
+
+        .detail-text li {
+            margin-bottom: 4px;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .pill-green { background: var(--success-bg); color: var(--success); }
+        .pill-blue { background: var(--accent-bg); color: var(--accent); }
+        .pill-amber { background: var(--warning-bg); color: var(--warning); }
+        .pill-red { background: var(--danger-bg); color: var(--danger); }
+
+        .footnote {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
+        footer {
+            max-width: 960px;
+            margin: 24px auto 0;
+            padding: 16px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="badge-top">2025 결산 · 2026 누적 공시 기준 리포트</div>
+        <h1>글로벌 7대 핵심 CDMO·CRDMO 및 대형 CRO 심층 분석</h1>
+        <p>론자·우시앱텍·삼성바이오로직스·야오밍바이오·써모피셔·후지필름바이오텍·에보텍의 매출구조·매출·이익률 비교 및 글로벌·국내 대형 CDMO·CRO 총정리</p>
+    </div>
+</header>
+
+<nav class="nav-bar" aria-label="섹션 필터">
+    <div class="nav-inner">
+        <button class="tab-btn active" onclick="filterSection('all', this)">전체 보기</button>
+        <button class="tab-btn" onclick="filterSection('sec-overview', this)">1. 7대 사 한눈에 비교</button>
+        <button class="tab-btn" onclick="filterSection('sec-deepdive', this)">2. 7대 사 매출구조·이익률 상세</button>
+        <button class="tab-btn" onclick="filterSection('sec-other-cdmo', this)">3. 기타 대형 CDMO</button>
+        <button class="tab-btn" onclick="filterSection('sec-cro', this)">4. 글로벌·국내 대형 CRO</button>
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- SECTION 1: OVERVIEW -->
+    <section id="sec-overview" class="section-block">
+        <h2 class="section-title">📊 1. 7대 핵심 CDMO·CRDMO 핵심 비교</h2>
+        <p class="section-desc">7개 주요 기업의 CDMO(또는 CRDMO) 관련 매출 체급, 핵심 매출원 구성, 대표 수익성 지표를 비교한 요약입니다.</p>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">순수 CDMO 매출 1위</div>
+                <div class="kpi-value">Lonza (론자)</div>
+                <div class="kpi-sub">2025년 CHF 65.3억 (~$80억)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">영업이익률 1위</div>
+                <div class="kpi-value">삼성바이오로직스</div>
+                <div class="kpi-sub">OPM 45.4~46.5% (압도적 1위)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">2026 외형 성장 1위</div>
+                <div class="kpi-value">우시앱텍</div>
+                <div class="kpi-sub">9M26 매출 +38.6% YoY (TIDES 급증)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">ADC 자회사 성장 동력</div>
+                <div class="kpi-value">야오밍바이오</div>
+                <div class="kpi-sub">우시XDC 매출 비중 31.4% 확대</div>
+            </div>
+        </div>
+
+        <!-- Visual Comparison Bars -->
+        <div class="chart-card">
+            <div class="chart-title">① CDMO·CRDMO 부문 추정 연매출 비교 (USD 환산 기준)</div>
+            <div class="bar-row">
+                <div class="bar-header"><span>1. Lonza (론자 · 스위스)</span><span>약 $80억 (CHF 65.3억)</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-header"><span>2. Thermo Fisher (써모피셔 · Patheon 부문)</span><span>약 $64억–$71억</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-header"><span>3. WuXi AppTec (우시앱텍 · 2025년 기준)</span><span>약 $64억–$67억 (RMB 454.6억)</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 82%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-header"><span>4. Samsung Biologics (삼성바이오로직스)</span><span>약 $32억–$33억 (4.56조 원)</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 41%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-header"><span>5. WuXi Biologics (야오밍바이오로직스)</span><span>약 $30억–$32억 (RMB 217.9억)</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 39%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-header"><span>6. Fujifilm Biotechnologies (후지필름 Bio CDMO)</span><span>약 $16억–$17억 (¥2,541억)</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 21%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-header"><span>7. Evotec (에보텍 · 그룹 전체 / JEB CDMO $2.8억)</span><span>약 $8.5억 (€7.88억)</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 11%;"></div></div>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-title">② 핵심 수익성 지표 비교 (영업이익률 또는 Adjusted EBITDA 마진)</div>
+            <div class="bar-row">
+                <div class="bar-header"><span>삼성바이오로직스 (영업이익률 / EBITDA 마진)</span><span>OPM 45.5% (EBITDA 52.9%)</span></div>
+                <div class="bar-track"><div class="bar-fill profit" style="width: 91%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-header"><span>야오밍바이오로직스 (Adjusted EBITDA 마진)</span><span>45.1% (EBIT 마진 32.4%)</span></div>
+                <div class="bar-track"><div class="bar-fill profit" style="width: 90%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-header"><span>우시앱텍 (조정 Non-IFRS 순이익률)</span><span>32.9% (9M26 40.4%)</span></div>
+                <div class="bar-track"><div class="bar-fill profit" style="width: 66%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-header"><span>Lonza (CORE EBITDA 마진)</span><span>31.6% (2026년 32%+ 전망)</span></div>
+                <div class="bar-track"><div class="bar-fill profit" style="width: 63%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-header"><span>Thermo Fisher (그룹 조정 영업이익률)</span><span>23.3%–24.5%</span></div>
+                <div class="bar-track"><div class="bar-fill profit" style="width: 48%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-header"><span>Fujifilm Holdings (그룹 전체 영업이익률)</span><span>10.4% (Bio CDMO 초기 투자 반영)</span></div>
+                <div class="bar-track"><div class="bar-fill warn" style="width: 21%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-header"><span>Evotec (그룹 Adj. EBITDA 마진 / JEB 단독 20.5%)</span><span>5.2% (2026년 구조조정 적자)</span></div>
+                <div class="bar-track"><div class="bar-fill warn" style="width: 11%;"></div></div>
+            </div>
+        </div>
+
+        <div class="scroll-hint">← 표를 좌우로 밀어서 전체 항목을 확인하세요 →</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="sticky-col">기업명 (티커)</th>
+                        <th>주력 모달리티</th>
+                        <th>매출구조 핵심 비중</th>
+                        <th>2025 연간 / 2026 누적 매출</th>
+                        <th>대표 이익률</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="sticky-col">Lonza (론자)<br><small>LONN.SW</small></td>
+                        <td>항체, ADC, 저분자, mRNA, CGT</td>
+                        <td>순수 CDMO 3대 플랫폼 집중 (CHI 캡슐 사업 분리)</td>
+                        <td>FY25: <strong>CHF 65.31억</strong> (+21.7% CER)<br>26년 가이던스: +11–12% 성장</td>
+                        <td>CORE EBITDA<br><strong>31.6%</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">WuXi AppTec (우시앱텍)<br><small>603259.SS / 2359.HK</small></td>
+                        <td>저분자 API, 펩타이드(GLP-1), 올리고</td>
+                        <td>화학(Chemistry·TIDES) 약 75%+ &amp; 실험·생물학 CRO 25%</td>
+                        <td>FY25: <strong>RMB 454.6억</strong> (+15.8%)<br>9M26: <strong>RMB 455.4억</strong> (+38.6%)</td>
+                        <td>조정 순이익률<br><strong>32.9%</strong> (9M26 40.4%)</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">삼성바이오로직스<br><small>207940.KS</small></td>
+                        <td>단일클론항체, 이중항체, ADC, CDO</td>
+                        <td>에피스 분할 후 100% 순수 바이오 CRDMO (상업 CMO 주력)</td>
+                        <td>FY25: <strong>약 4.56조 원</strong><br>9M26: <strong>약 4.06조 원</strong></td>
+                        <td>영업이익률<br><strong>45.4%–46.5%</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">야오밍바이오로직스<br><small>02269.HK</small></td>
+                        <td>항체, 이중항체, 백신, ADC(우시XDC)</td>
+                        <td>일반 바이오 CDMO 약 69% + 자회사 우시XDC(ADC) 31.4%</td>
+                        <td>FY25: <strong>RMB 217.9억</strong> (+16.7%)<br>1H26: <strong>RMB 117.9억</strong> (+18.4%)</td>
+                        <td>Adj. EBITDA <strong>45.1%</strong><br>(EBIT 32.4%)</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">Thermo Fisher<br><small>TMO</small></td>
+                        <td>저분자, 바이오, 무균 충전 완제(DP)</td>
+                        <td>연구제품·바이오서비스(Patheon+PPD) 부문이 그룹 매출 50%+</td>
+                        <td>FY25 그룹: <strong>$445.6억</strong><br>(CDMO 추정 <strong>$64억–$71억</strong>)</td>
+                        <td>그룹 조정 OPM<br><strong>23.3%–24.5%</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">Fujifilm Biotech<br><small>4901.T 자회사</small></td>
+                        <td>항체, 미생물 단백질, 유전자치료제</td>
+                        <td>그룹 헬스케어(32.7%) 내 Bio CDMO 사업부 (구미주 대형 설비)</td>
+                        <td>FY25(26.3 결산) Bio CDMO:<br><strong>¥2,541억</strong> (약 $16억–$17억)</td>
+                        <td>그룹 OPM <strong>10.4%</strong><br>(CDMO 선행비용 반영)</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">Evotec (에보텍)<br><small>EVT.DE / EVO</small></td>
+                        <td>신약발굴 CRO + 연속공정 항체 CDMO</td>
+                        <td>초기 발굴 D&amp;PD <strong>67.1%</strong> vs 바이오 CDMO(JEB) <strong>32.9%</strong></td>
+                        <td>FY25: <strong>€7.884억</strong><br>9M26: <strong>€4.65억</strong></td>
+                        <td>그룹 Adj. EBITDA <strong>5.2%</strong><br>(JEB 단독 20.5%)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 2: 7 COMPANIES DEEP DIVE -->
+    <section id="sec-deepdive" class="section-block">
+        <h2 class="section-title">🔬 2. 7대 핵심 CDMO·CRDMO 개별 심층 분석</h2>
+        <p class="section-desc">각 기업의 사업부별 매출 구조, 최근 실적 추이, 마진율 결정 요인을 상세히 정리했습니다.</p>
+
+        <!-- 1. Lonza -->
+        <article class="company-card">
+            <div class="card-top">
+                <div>
+                    <div class="company-name">1. Lonza (론자)</div>
+                    <div class="company-meta">스위스 바젤 본사 · 글로벌 1위 순수 CDMO</div>
+                </div>
+                <span class="ticker-badge">LONN.SW</span>
+            </div>
+            <div class="metric-strip">
+                <div class="m-item"><span>2025년 연간 매출</span><strong>CHF 65.31억 (~$80억)</strong></div>
+                <div class="m-item"><span>2025년 CORE EBITDA</span><strong>CHF 20.64억 (31.6%)</strong></div>
+                <div class="m-item"><span>매출 성장률 (CER)</span><strong>+21.7% YoY (2025)</strong></div>
+                <div class="m-item"><span>2026년 가이던스</span><strong>매출 +11~12% / 마진 32%+</strong></div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-struct">매출구조</span>
+                <div class="detail-text">
+                    'One Lonza' 전략에 따라 기존 캡슐·건강기능식품(CHI) 부문을 중단사업으로 분리하고 <strong>3대 순수 CDMO 플랫폼</strong>으로 재편했습니다.
+                    <ul>
+                        <li><strong>Integrated Biologics (통합 바이오):</strong> 동물세포 배양 기반 단일클론항체·재조합단백질 상업 생산이 매출의 가장 큰 비중을 차지하며, 미국 바카빌(로슈 인수 공장) 통합 효과가 가세했습니다.</li>
+                        <li><strong>Advanced Synthesis (고도 합성):</strong> 고활성 원료의약품(HPAPI), 저분자 화합물 및 고성장 중인 <strong>바이오접합체(ADC)</strong> 개발·생산이 핵심입니다.</li>
+                        <li><strong>Specialized Modalities (특수 모달리티):</strong> 세포·유전자치료제(CGT), mRNA 및 연구용 바이오사이언스 제품군(CORE EBITDA 마진 17.0%)으로 구성됩니다.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-margin">매출 및 이익률 분석</span>
+                <div class="detail-text">
+                    2025년 매출은 고정환율 기준 <strong>21.7% 급증</strong>했고, 상업화 설비 가동률 상승과 고마진 바이오·ADC 포트폴리오 비중 확대에 힘입어 <strong>CORE EBITDA 마진 31.6%</strong>를 달성했습니다. 2026년에도 11–12% 성장과 함께 마진율 32% 이상 돌파를 예고하고 있습니다.
+                </div>
+            </div>
+        </article>
+
+        <!-- 2. WuXi AppTec -->
+        <article class="company-card">
+            <div class="card-top">
+                <div>
+                    <div class="company-name">2. WuXi AppTec (우시앱텍 · 야오밍캉더)</div>
+                    <div class="company-meta">중국 상하이 본사 · 글로벌 1위 저분자·펩타이드 통합 CRDMO</div>
+                </div>
+                <span class="ticker-badge">603259.SS / 2359.HK</span>
+            </div>
+            <div class="metric-strip">
+                <div class="m-item"><span>2025년 연간 매출</span><strong>RMB 454.6억 (~$65억)</strong></div>
+                <div class="m-item"><span>2026년 3Q 누적 매출</span><strong>RMB 455.4억 (+38.6%)</strong></div>
+                <div class="m-item"><span>2025 조정 순이익률</span><strong>32.9% (RMB 149.6억)</strong></div>
+                <div class="m-item"><span>2026 3Q 누적 조정 순이익률</span><strong>40.4% (수주잔고 767억 위안)</strong></div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-struct">매출구조</span>
+                <div class="detail-text">
+                    초기 탐색·독성(CRO)에서 유치한 후보물질을 원료·완제 생산(CDMO)으로 전환하는 <strong>'Follow-the-Molecule'</strong> 수직계열화 모델입니다.
+                    <ul>
+                        <li><strong>WuXi Chemistry (화학 부문 · 전체 매출의 약 75% 이상):</strong> 전통 저분자 API 개발·생산(2025년 RMB 199.2억, +11.4%)과 <strong>TIDES(펩타이드·올리고뉴클레오타이드, GLP-1 비만치료제 원료 등)</strong>로 나뉩니다. 특히 TIDES 매출은 2025년 <strong>RMB 113.7억(+96.0% YoY)</strong>으로 폭증하며 전체 외형 성장을 견인 중입니다.</li>
+                        <li><strong>WuXi Testing &amp; Biology (실험·생물학 CRO · 약 20~25%):</strong> 후보물질 스크리닝 및 전임상 독성 평가로 초기 파이프라인(총 3,452개 분자)을 확보하는 관문 역할을 하며, 비핵심 세포치료제(ATU) 사업 등은 정리해 수익성을 높였습니다.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-margin">매출 및 이익률 분석</span>
+                <div class="detail-text">
+                    고부가가치 상업화 과제와 TIDES 펩타이드 생산설비(고상합성 반응기 10만L 돌파) 가동률이 급상승하면서, 조정 매출총이익률이 2025년 <strong>48.2%</strong>에서 2026년 3분기 누적 <strong>54.8%</strong>까지 치솟았습니다. 미국 생물보안법 이슈에도 불구하고 2026년 연간 매출 가이던스를 <strong>RMB 610억–619억(+40~42%)</strong>으로 상향하며 압도적 수익성을 입증했습니다.
+                </div>
+            </div>
+        </article>
+
+        <!-- 3. Samsung Biologics -->
+        <article class="company-card">
+            <div class="card-top">
+                <div>
+                    <div class="company-name">3. Samsung Biologics (삼성바이오로직스)</div>
+                    <div class="company-meta">한국 인천 송도 · 생산능력·영업이익률 글로벌 1위 순수 바이오 CRDMO</div>
+                </div>
+                <span class="ticker-badge">207940.KS</span>
+            </div>
+            <div class="metric-strip">
+                <div class="m-item"><span>2025년 연간 매출</span><strong>약 4.56조–4.60조 원</strong></div>
+                <div class="m-item"><span>2026년 3Q 누적 매출</span><strong>약 4.06조–4.10조 원</strong></div>
+                <div class="m-item"><span>영업이익률 (OPM)</span><strong>45.4%–46.5% (2025)</strong></div>
+                <div class="m-item"><span>총 바이오 생산능력</span><strong>84.5만 리터 (글로벌 1위)</strong></div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-struct">매출구조</span>
+                <div class="detail-text">
+                    2025년 말 삼성바이오에피스(바이오시밀러) 인적분할을 완료하며 <strong>100% 순수 바이오 CRDMO 체제</strong>를 확립했습니다.
+                    <ul>
+                        <li><strong>상업용 대규모 CMO (매출의 핵심 축):</strong> 송도 1–5공장(78.5만L) 및 미국 메릴랜드주 록빌 공장(6만L)의 1만–1.5만L급 초대형 스테인리스 리액터를 기반으로 글로벌 빅파마의 블록버스터 항체(mAbs) 위탁생산에서 매출 대부분이 발생합니다.</li>
+                        <li><strong>초기 연구(CRO)·공정개발(CDO)·ADC 확장:</strong> 2025년 '삼성 오가노이드' 약물 스크리닝 출시, 2026년 마스터세포은행(MCB)·바이러스 벡터 내재화 및 ADC 전용 시설 가동으로 초기 개발부터 상업생산까지 연결하고 있습니다.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-margin">매출 및 이익률 분석</span>
+                <div class="detail-text">
+                    마진율이 낮은 케미컬(합성) 사업 없이 고정비 레버리지가 큰 초대형 바이오 의약품 생산에 집중한 덕분에 <strong>영업이익률 44.5%–46.5%, EBITDA 마진 52.9%</strong>라는 글로벌 경쟁사 대비 15~20%p 이상 높은 수익성을 기록하고 있습니다. 2026년 3분기 누적 영업이익만 <strong>1.81조 원</strong>에 달합니다.
+                </div>
+            </div>
+        </article>
+
+        <!-- 4. WuXi Biologics -->
+        <article class="company-card">
+            <div class="card-top">
+                <div>
+                    <div class="company-name">4. WuXi Biologics (야오밍바이오로직스)</div>
+                    <div class="company-meta">중국 우시·상하이 / 홍콩 상장 · 바이오의약품 및 ADC 특화 CRDMO</div>
+                </div>
+                <span class="ticker-badge">02269.HK</span>
+            </div>
+            <div class="metric-strip">
+                <div class="m-item"><span>2025년 연간 매출</span><strong>RMB 217.9억 (+16.7%)</strong></div>
+                <div class="m-item"><span>2026년 상반기 매출</span><strong>RMB 117.9억 (+18.4%)</strong></div>
+                <div class="m-item"><span>Adjusted EBITDA 마진</span><strong>45.1% (1H26 45.6%)</strong></div>
+                <div class="m-item"><span>조정 순이익률</span><strong>30.2% (1H26 33.4%)</strong></div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-struct">매출구조</span>
+                <div class="detail-text">
+                    우시앱텍에서 분사한 <strong>바이오의약품 전담 CRDMO</strong>로, 2,000–6,000L급 일회용 리액터 병렬 배치(총 30만L 규모)를 통해 수백 개의 임상·상업 파이프라인을 동시에 수행합니다.
+                    <ul>
+                        <li><strong>일반 바이오 CDMO (약 68.6%):</strong> 단일클론항체, 이중·다중항체, 재조합단백질, 백신의 세포주·공정 개발(CDO) 및 임상·상업 원액·완제 생산.</li>
+                        <li><strong>자회사 우시XDC (02268.HK · 매출 비중 31.4%):</strong> ADC(항체-약물 접합체) 전용 자회사 매출이 2025년 RMB 59.4억(+46.7%)에서 2026년 상반기 RMB 37.0억(+37.0%)으로 급증하며 그룹 성장의 핵심 엔진 역할을 하고 있습니다.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-margin">매출 및 이익률 분석</span>
+                <div class="detail-text">
+                    중국 기반의 높은 연구·제조 원가 경쟁력에 힘입어 <strong>IFRS 매출총이익률 46.0%–46.2%, Adjusted EBITDA 마진 45%대</strong>를 유지하고 있습니다. 다만 CDO 연구 인력 비중과 아일랜드·미국·싱가포르 해외 공장의 감가상각비가 반영되어 최종 영업이익률(EBIT 마진)은 <strong>32.4%</strong> 수준입니다.
+                </div>
+            </div>
+        </article>
+
+        <!-- 5. Thermo Fisher Scientific -->
+        <article class="company-card">
+            <div class="card-top">
+                <div>
+                    <div class="company-name">5. Thermo Fisher Scientific (써모피셔 · Patheon)</div>
+                    <div class="company-meta">미국 매사추세츠 · 세계 최대 생명과학 인프라 결합형 CDMO·CRO</div>
+                </div>
+                <span class="ticker-badge">NYSE: TMO</span>
+            </div>
+            <div class="metric-strip">
+                <div class="m-item"><span>2025년 그룹 전체 매출</span><strong>$445.6억 (+4% YoY)</strong></div>
+                <div class="m-item"><span>CDMO 부문 추정 매출</span><strong>약 $64억–$71억 (2~3위권)</strong></div>
+                <div class="m-item"><span>그룹 GAAP 영업이익률</span><strong>17.4%–18.6%</strong></div>
+                <div class="m-item"><span>그룹 조정 영업이익률</span><strong>23.3%–24.5%</strong></div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-struct">매출구조</span>
+                <div class="detail-text">
+                    써모피셔는 순수 CDMO 기업이 아니라 4대 사업부(① Laboratory Products &amp; Biopharma Services ② Life Sciences Solutions ③ Analytical Instruments ④ Specialty Diagnostics)를 보유한 거대 생명과학 기업입니다.
+                    <ul>
+                        <li><strong>Laboratory Products &amp; Biopharma Services (그룹 매출의 절반 이상):</strong> 2017년 인수한 <strong>Patheon(CDMO)</strong>과 2021년 인수한 <strong>PPD(글로벌 임상 CRO)</strong>가 함께 편제되어 있습니다.</li>
+                        <li><strong>CDMO 세부 포트폴리오:</strong> 저분자 API, 바이오 원료의약품(DS)과 더불어 글로벌 최고 수준의 <strong>무균 주사제 충전·완제(Sterile Fill-Finish)</strong> 네트워크를 보유해 빅파마의 후기 상업화 물량을 흡수합니다.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-margin">매출 및 이익률 분석</span>
+                <div class="detail-text">
+                    그룹 전체 2026년 3분기 기준 매출이 전년 대비 9% 성장하고 <strong>조정 영업이익률 24.5%</strong>를 기록할 만큼 견조합니다. CDMO 단독 마진은 비공시이나, 자사 바이오프로덕션 배지·장비(Life Sciences Solutions)와 CDMO·CRO 간 크로스셀링 시너지로 안정적 현금흐름을 창출합니다.
+                </div>
+            </div>
+        </article>
+
+        <!-- 6. Fujifilm Biotechnologies -->
+        <article class="company-card">
+            <div class="card-top">
+                <div>
+                    <div class="company-name">6. Fujifilm Biotechnologies (후지필름바이오텍)</div>
+                    <div class="company-meta">일본 도쿄(모회사) / 영국·미국 거점 · 구미주 대형 투자 바이오 CDMO</div>
+                </div>
+                <span class="ticker-badge">TYO: 4901.T</span>
+            </div>
+            <div class="metric-strip">
+                <div class="m-item"><span>FY25(26.3 결산) Bio CDMO 매출</span><strong>¥2,541억 (~$16.5억)</strong></div>
+                <div class="m-item"><span>그룹 내 헬스케어 매출 비중</span><strong>32.7% (그룹 총매출 ¥3.36조)</strong></div>
+                <div class="m-item"><span>그룹 전체 영업이익률</span><strong>10.4% (영업익 ¥3,502억)</strong></div>
+                <div class="m-item"><span>항체 원액 생산능력</span><strong>430kL (43만 리터)</strong></div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-struct">매출구조</span>
+                <div class="detail-text">
+                    후지필름 홀딩스 4대 사업군(Healthcare, Electronics, Business Innovation, Imaging) 중 <strong>Healthcare 부문(연매출 약 ¥1.1조, 전체의 32.7%)</strong> 내에 편제되어 있습니다.
+                    <ul>
+                        <li><strong>Bio CDMO 사업부 (¥2,541억):</strong> 동물세포(항체) 및 미생물 발효 기반 공정개발·상업생산에 주력하며, 미국 노스캐롤라이나·텍사스와 덴마크 힐러뢰드에 2만L급 초대형 바이오리액터를 집중 증설해 총 43만L 규모의 상업 생산망을 구축 중입니다.</li>
+                        <li><strong>연관 시너지 사업:</strong> 동일 헬스케어 부문 내 생명과학 사업(세포배양 배지·시약) 및 의료기기(Medical Systems)와 함께 그룹의 미래 핵심 성장축을 담당합니다.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-warn">매출 및 이익률 분석 (단기 투자비 부담)</span>
+                <div class="detail-text">
+                    외형은 대규모 수주와 신규 공장 가동으로 성장 중이나, 수익성 면에서는 <strong>미국 대형 신규 공장의 가동 전 선행 비용(Front-loaded costs)과 일부 중소형 설비의 가동 조정</strong>이 반영되며 2026년 상반기 헬스케어 부문 영업이익이 전년 대비 감소(OPM 0.6%)했습니다. 대규모 신규 리액터의 상업 가동률이 본격화되는 2027년 이후 마진 정상화가 핵심 과제입니다.
+                </div>
+            </div>
+        </article>
+
+        <!-- 7. Evotec -->
+        <article class="company-card">
+            <div class="card-top">
+                <div>
+                    <div class="company-name">7. Evotec (에보텍)</div>
+                    <div class="company-meta">독일 함부르크 본사 · 초기 신약발굴 CRO + 연속공정 바이오 CDMO</div>
+                </div>
+                <span class="ticker-badge">EVT.DE / EVO</span>
+            </div>
+            <div class="metric-strip">
+                <div class="m-item"><span>2025년 그룹 연간 매출</span><strong>€7.884억 (~$8.5억)</strong></div>
+                <div class="m-item"><span>2026년 3Q 누적 매출</span><strong>€4.65억 (26 가이던스 €5.7~6.1억)</strong></div>
+                <div class="m-item"><span>2025 그룹 Adj. EBITDA</span><strong>€4,110만 (마진 5.2%)</strong></div>
+                <div class="m-item"><span>사업부별 수익성 격차</span><strong>JEB +20.5% vs D&amp;PD 적자</strong></div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-struct">매출구조</span>
+                <div class="detail-text">
+                    초기 신약 발굴(CRO)과 연속공정 바이오 생산(CDMO)을 결합한 <strong>2대 사업부 체제</strong>입니다.
+                    <ul>
+                        <li><strong>D&amp;PD (신약 발굴·전임상 개발 · 2025년 매출 €5.289억, 비중 67.1%):</strong> AI 다중오믹스(`PanHunter`)·iPSC 질병모델 기반 후보물질 발굴 용역비(FTE)와 BMS·바이엘 등 빅파마 파트너십 <strong>마일스톤·로열티</strong>가 수익원입니다.</li>
+                        <li><strong>Just – Evotec Biologics (JEB · 2025년 매출 €2.594억, 비중 32.9%):</strong> 미국·프랑스 연속공정 공장(`J.POD`) 기반 항체·바이오시밀러 위탁생산 및 연속공정 기술 라이선싱(`J.TRAIN`, 산도스·버텍스·미 국방부 고객사)으로 빠르게 성장 중입니다.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="detail-block">
+                <span class="detail-label lbl-warn">매출 및 이익률 분석 (사업부 간 양극화)</span>
+                <div class="detail-text">
+                    2025년 <strong>JEB(바이오 CDMO)는 매출 40%대 성장과 함께 Adj. EBITDA €5,320만(마진 20.5%)</strong>의 견조한 수익을 냈으나, 주력인 <strong>D&amp;PD(초기 연구 CRO)가 바이오텍 R&amp;D 긴축 여파로 Adj. EBITDA -€1,200만 적자</strong>를 기록하며 그룹 전체 마진을 끌어내렸습니다. 2026년에도 그룹 Adj. EBITDA는 적자(-€7,000만~-€1.05억 예상) 구간이며, 연 €7,500만 비용 절감('Horizon' 구조조정)과 자산 경량화(`J.TRAIN`)를 통해 2028년 Adj. EBITDA 마진 20% 달성을 추진 중입니다.
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- SECTION 3: OTHER MAJOR CDMOS -->
+    <section id="sec-other-cdmo" class="section-block">
+        <h2 class="section-title">🏭 3. 기타 글로벌 및 국내 대형 CDMO 현황</h2>
+        <p class="section-desc">7대 기업 외에 글로벌 시장 점유율이 높거나 특화 모달리티에서 두각을 나타내는 주요 CDMO 기업들입니다.</p>
+
+        <div class="scroll-hint">← 표를 좌우로 밀어서 전체 항목을 확인하세요 →</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="sticky-col">기업명 (국가/상장)</th>
+                        <th>연매출 규모 (추정)</th>
+                        <th>주력 분야 및 핵심 경쟁력</th>
+                        <th>최근 주요 동향</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="sticky-col">Catalent (카탈런트)<br><small>미국 · 비상장 전환</small></td>
+                        <td><strong>약 $43억–$44억</strong><br>(글로벌 Top 4 체급)</td>
+                        <td>경구 고형제, 생물학적제제 무균 충전(Fill-Finish), 세포·유전자치료제(CGT)</td>
+                        <td>2024년 말 <strong>노보 홀딩스(Novo Holdings)에 약 $165억에 인수</strong>되어 상장폐지. 핵심 무균충전 공장 3곳은 노보 노디스크로 편입.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">Boehringer Ingelheim<br><small>독일 · 비상장 (BioXcellence)</small></td>
+                        <td><strong>약 $17억</strong></td>
+                        <td>동물세포·미생물 기반 바이오의약품 상업 생산</td>
+                        <td>글로벌 빅파마 자체 바이오 생산 조직을 활용한 고품질 위탁생산 서비스로 유럽·미국 대형 고객 확보.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">Siegfried (지그프리트)<br><small>스위스 · SFZN.SW</small></td>
+                        <td><strong>CHF 13.3억</strong> (~$16억)<br><small>EBITDA 마진 20%대 초반</small></td>
+                        <td>저분자 원료의약품(API) 및 완제의약품(FDF) 통합 생산</td>
+                        <td>유럽·미국·아시아 생산망을 기반으로 한 전통 제약 케미컬 CDMO 강자.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">Recipharm (레시팜)<br><small>스웨덴 · 비상장</small></td>
+                        <td><strong>약 €8.3억</strong> (~$9.5억)</td>
+                        <td>무균 주사제, 흡입제, 경구용 완제의약품 위탁생산</td>
+                        <td>사모펀드 EQT 인수 후 유럽·인도·미국 완제(DP) 생산 거점 효율화 진행.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">Abzena (압제나)<br><small>미국·영국 · 비상장</small></td>
+                        <td>중견 전문 CRDMO<br>(임직원 약 390명)</td>
+                        <td>항체 인간화(`CHAb™`), 세포주(`AbZelectPRO™`), ADC 접합(`ThioBridge®`)</td>
+                        <td>영국(발굴)·美 샌디에이고(바이오 원액)·브리스톨(HPAPI/ADC) 수직 연계.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">롯데바이오로직스<br><small>한국 · 비상장</small></td>
+                        <td>증설·수주 확대 단계</td>
+                        <td>항체 의약품 및 ADC 원스톱 CDMO</td>
+                        <td>美 시러큐스 공장에 이어 <strong>2026년 11월 송도 제1공장(12만L) 준공</strong>으로 한·미 듀얼사이트 구축.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">에스티팜 (ST Pharm)<br><small>한국 · 237690.KQ</small></td>
+                        <td>연매출 약 3,000억 원대</td>
+                        <td>올리고뉴클레오타이드, mRNA(5'-Capping), LNP 핵산 CDMO</td>
+                        <td><strong>제2올리고동 본격 가동(2026)</strong>으로 글로벌 RNA·핵산치료제 원료 공급 확대.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 4: MAJOR CROS -->
+    <section id="sec-cro" class="section-block">
+        <h2 class="section-title">🩺 4. 글로벌 및 국내 대형 CRO 현황</h2>
+        <p class="section-desc">신약 후보물질의 비임상(동물 독성·효능)과 임상시험(1–3상)·인허가를 대행하는 주요 CRO 기업들의 최신 실적과 특징입니다.</p>
+
+        <h3 style="font-size:15.5px; color:var(--primary); margin: 14px 0 8px;">① 글로벌 주요 상장·비상장 CRO</h3>
+        <div class="scroll-hint">← 표를 좌우로 밀어서 전체 항목을 확인하세요 →</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="sticky-col">기업명 (티커)</th>
+                        <th>최근 매출 규모</th>
+                        <th>수익성 및 수주잔고</th>
+                        <th>핵심 강점 및 시장 위치</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="sticky-col">IQVIA (아이큐비아)<br><small>NYSE: IQV</small></td>
+                        <td>FY25: <strong>$163.1억</strong><br>26 가이던스: <strong>$171.5~173.5억</strong></td>
+                        <td>Adj. EBITDA <strong>23.2%</strong><br>수주잔고 <strong>$326억</strong> (BtB 1.20x)</td>
+                        <td>글로벌 1위 CRO. 임상 대행 외 고마진 헬스케어 데이터·상업화 솔루션(RWE) 결합.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">ICON (아이콘)<br><small>NASDAQ: ICLR</small></td>
+                        <td>FY25: <strong>$82.5억</strong><br>26 가이던스: <strong>$81.0~82.0억</strong></td>
+                        <td>Adj. EBITDA <strong>16.0~18.6%</strong><br>수주잔고 <strong>$245억</strong> (BtB 1.56x)</td>
+                        <td>글로벌 2위권 대형 임상 CRO. 2026년 3분기 Book-to-bill 1.56배로 가장 가파른 수주 반등.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">Medpace (메드페이스)<br><small>NASDAQ: MEDP</small></td>
+                        <td>9M26: <strong>$21.3억</strong> (+16.9%)<br>26 가이던스: <strong>$27.6~28.6억</strong></td>
+                        <td>EBITDA 마진 <strong>22.3~24.0%</strong><br>수주잔고 <strong>$31.7억</strong></td>
+                        <td>중소형 바이오텍 임상 풀서비스 특화. 업계 최고 수준의 유기적 성장률과 현금창출력.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">Fortrea (포트레아)<br><small>NASDAQ: FTRE</small></td>
+                        <td>FY25: <strong>$27.2억</strong><br>26 가이던스: <strong>$26.7~26.9억</strong></td>
+                        <td>Adj. EBITDA <strong>7.0~8.2%</strong><br>수주잔고 <strong>$73.2억</strong> (BtB 1.12x)</td>
+                        <td>랩코프 인적분할 상장사. 비용 구조조정 및 비활성 잔고 정리 후 수익성 정상화 진행 중.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">Tigermed (타이거메드)<br><small>300347.SZ / 3347.HK</small></td>
+                        <td>FY25: <strong>RMB 68.3억</strong> (~$9.5억)<br>9M26: <strong>RMB 57.9억</strong> (+15.2%)</td>
+                        <td>조정 순이익률 <strong>5.2~7.5%</strong><br>수주잔고 <strong>RMB 182억</strong></td>
+                        <td>중국 1위 임상 CRO. 중국 혁신신약 임상의 과반 수행 및 아태지역 다국가 임상(MRCT) 강점.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">Charles River (찰스리버)<br><small>NYSE: CRL</small></td>
+                        <td>연매출 <strong>약 $40억대</strong></td>
+                        <td>비임상 동물모델·독성 1위</td>
+                        <td>글로벌 전임상(비임상 독성·실험동물) 점유율 1위 및 세포·유전자치료제 CDMO 병행.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">Parexel (파렉셀)<br><small>미국 · 비상장</small></td>
+                        <td>연매출 <strong>약 $30억대 추정</strong></td>
+                        <td>사모펀드(EQT·GS) 소유</td>
+                        <td>항암·희귀질환 및 아태지역 규제(RA) 컨설팅에 강한 글로벌 전통 대형 임상 CRO.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 style="font-size:15.5px; color:var(--primary); margin: 18px 0 8px;">② 국내 주요 상장 CRO (임상 · 비임상)</h3>
+        <div class="scroll-hint">← 표를 좌우로 밀어서 전체 항목을 확인하세요 →</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="sticky-col">구분 / 기업명</th>
+                        <th>종목코드</th>
+                        <th>최근 실적 요약 (2025 / 2026 3Q 누적)</th>
+                        <th>핵심 특징</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="sticky-col">[임상] 드림씨아이에스</td>
+                        <td><code>223250</code></td>
+                        <td>FY25 매출 666.3억 / 영업익 52.4억<br>9M26 매출 549.0억 / 영업익 33.0억</td>
+                        <td>국내 상장 CRO 시총·실적 1위. 중국 타이거메드 자회사로 한·중·APAC 임상 연계 강점.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">[임상] 씨엔알리서치</td>
+                        <td><code>359090</code></td>
+                        <td>FY25 매출 650.0억 / 영업익 14.0억<br>9M26 별도 영업익 45.0억 (3Q 급반등)</td>
+                        <td>국내 토종 임상 CRO 매출·인력 1위. 해외 수주(누적 211억) 및 본업 수익성 회복세.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">[임상] 디티앤씨알오</td>
+                        <td><code>383930</code></td>
+                        <td>FY25 매출 477.5억 (+32.7% YoY)<br>2026년 3Q 단일 흑자전환 (+4.3억)</td>
+                        <td>국내 유일 비임상(독성·효능)부터 임상 1–3상·RA까지 단일 기관 수직계열화 수행.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">[임상] 바이오인프라</td>
+                        <td><code>199730</code></td>
+                        <td>FY25 매출 231.4억 / 영업적자<br>2026년 분기 적자폭 축소·재무 개선</td>
+                        <td>임상 1상 및 생물학적동등성시험(생동성) 검체 분석 분야 국내 최상위 전문 CRO.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">[비임상] 콜마바이오텍</td>
+                        <td><code>215380</code></td>
+                        <td>FY25 매출 386.7억 / 9M26 매출 291.5억<br>9M26 영업익 <strong>+1.2억 (유일 흑자)</strong></td>
+                        <td>구 우정바이오. 2026년 7월 HK이노엔 편입 후 비용 효율화 및 비바리움·비임상 시너지.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">[비임상] 바이오톡스텍</td>
+                        <td><code>086040</code></td>
+                        <td>FY25 매출 327.3억 / 9M26 매출 265.0억<br>9M26 영업적자 -9.6억으로 축소</td>
+                        <td>비임상 GLP 안전성·독성 평가 강자. 자회사 키프라임리서치 통해 영장류(중대동물) 인프라 확보.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">[비임상] HLB바이오스텝</td>
+                        <td><code>278650</code></td>
+                        <td>FY25 매출 316.0억 / 9M26 매출 약 225억</td>
+                        <td>질환동물모델 기반 비임상 유효성(약효) 평가 1위권. HLB 그룹 바이오 생태계 연계.</td>
+                    </tr>
+                    <tr>
+                        <td class="sticky-col">[비임상] 코아스템켐온</td>
+                        <td><code>166480</code></td>
+                        <td>FY25 매출 268.0억 / 9M26 매출 208.6억</td>
+                        <td>비임상 GLP 독성 평가(켐온)와 루게릭병 줄기세포 치료제 개발(코아스템) 병행.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="footnote">※ 비상장 글로벌 전문 CRO인 <strong>Novotech(노보텍)</strong>, <strong>Avance Clinical</strong>(이상 호주 기반 APAC 특화), <strong>Caidya</strong>, <strong>HiRO</strong>(미·중·호주 크로스보더 특화) 역시 아태지역 다국가 임상에서 핵심적인 역할을 수행하고 있습니다.</p>
+    </section>
+
+</main>
+
+<footer>
+    본 리포트는 각 사의 2025년 연간 결산 공시 및 2026년 상반기·3분기 누적 실적 발표 자료를 바탕으로 작성되었습니다.<br>
+    환율 적용 시점 및 기업별 회계 기준(IFRS, Non-IFRS, CORE EBITDA 등)에 따라 수치 표기에 일부 차이가 있을 수 있으며, 투자 판단의 최종 책임은 투자자 본인에게 있습니다.
+</footer>
+
+<script>
+    function filterSection(sectionId, btn) {
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const sections = document.querySelectorAll('.section-block');
+        sections.forEach(sec => {
+            if (sectionId === 'all' || sec.id === sectionId) {
+                sec.classList.remove('hidden');
+            } else {
+                sec.classList.add('hidden');
+            }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
