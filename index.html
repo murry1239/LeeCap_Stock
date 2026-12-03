@@ -60,7 +60,6 @@
       background: #ffffff;
     }
 
-    /* Subtle hover transition for report cards */
     .report-card {
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
@@ -80,7 +79,6 @@
       transition: opacity 0.18s ease;
     }
 
-    /* Custom scrollbar for modals */
     .custom-scroll::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -91,7 +89,6 @@
       border-radius: 9999px;
     }
 
-    /* Hide scrollbar on filter pills row */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -115,7 +112,7 @@
             주식 분석 리포트 아카이브
           </h1>
           <p class="text-[11px] sm:text-xs text-slate-500 truncate hidden sm:block">
-            기간별 분석 HTML 첫 페이지 모아보기 · GitHub Pages
+            기간별 분석 HTML 첫 페이지 모아보기 · GitHub Pages 자동 연동
           </p>
         </div>
       </div>
@@ -127,7 +124,7 @@
           class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
         >
           <i data-lucide="github" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">배포 가이드</span>
+          <span class="hidden sm:inline">GitHub 연동 · 가이드</span>
         </button>
         <button
           id="openAddModalBtn"
@@ -143,6 +140,24 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- GitHub Auto-Sync Status Banner -->
+    <div id="syncBanner" class="hidden mb-5 px-4 py-3 rounded-xl border text-xs sm:text-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="syncDot" class="w-2 h-2 rounded-full shrink-0"></span>
+        <span id="syncMessage" class="font-medium truncate"></span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="resyncBtn"
+          type="button"
+          class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
+        >
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          다시 불러오기
+        </button>
+      </div>
+    </div>
 
     <!-- Compact Summary & Controls Panel -->
     <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 mb-6 shadow-sm">
@@ -254,7 +269,7 @@
       <div class="flex items-center gap-4">
         <button id="footerDownloadBtn" type="button" class="text-blue-600 hover:text-blue-700 font-medium inline-flex items-center gap-1">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          현재 목록이 반영된 index.html 저장
+          현재 설정이 반영된 index.html 저장
         </button>
         <button id="resetDemoBtn" type="button" class="text-slate-500 hover:text-slate-700">
           기본 샘플 복원
@@ -315,7 +330,7 @@
             id="viewerDeleteBtn"
             type="button"
             class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
-            title="이 리포트 삭제"
+            title="이 리포트 숨기기/삭제"
             aria-label="이 리포트 삭제"
           >
             <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -357,7 +372,7 @@
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
       <!-- Header -->
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-        <h2 id="manageModalTitle" class="text-base font-bold text-slate-900">리포트 관리 및 GitHub Pages 배포</h2>
+        <h2 id="manageModalTitle" class="text-base font-bold text-slate-900">리포트 관리 및 GitHub Pages 연동</h2>
         <button
           id="closeManageBtn"
           type="button"
@@ -382,7 +397,7 @@
           type="button"
           class="pb-2.5 text-sm font-medium text-slate-500 hover:text-slate-800 border-b-2 border-transparent transition-colors"
         >
-          GitHub Pages 배포 &amp; 설정 코드
+          GitHub 자동 연동 &amp; 배포 가이드
         </button>
       </div>
 
@@ -436,6 +451,7 @@
                 <option value="섹터 분석">섹터 분석</option>
                 <option value="매크로">매크로</option>
                 <option value="월간 결산">월간 결산</option>
+                <option value="분석 리포트">분석 리포트</option>
               </select>
             </div>
             <div>
@@ -493,24 +509,67 @@
           </div>
         </form>
 
-        <!-- Panel 2: GitHub Pages Guide & Export -->
+        <!-- Panel 2: GitHub Auto-Sync & Guide -->
         <div id="guidePanel" class="hidden space-y-4">
+          <!-- Direct GitHub Repo Sync Form -->
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 space-y-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">1. GitHub 저장소 자동 불러오기 (추천)</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                <strong>Public(공개)</strong> GitHub Pages 저장소에 이 <code class="px-1 py-0.5 bg-white rounded font-mono">index.html</code>을 올리면, 주소를 자동 인식해 저장소 안의 모든 <code class="px-1 py-0.5 bg-white rounded font-mono">.html</code> 파일(루트 및 하위 폴더 포함)을 <strong>자동으로 불러와 샘플 대신 표시</strong>합니다.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="ghOwnerInput" class="block text-[11px] font-semibold text-slate-700 mb-1">GitHub 아이디 (Owner)</label>
+                <input
+                  id="ghOwnerInput"
+                  type="text"
+                  placeholder="예: my-github-id"
+                  class="w-full px-3 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                />
+              </div>
+              <div>
+                <label for="ghRepoInput" class="block text-[11px] font-semibold text-slate-700 mb-1">저장소 이름 (Repo)</label>
+                <input
+                  id="ghRepoInput"
+                  type="text"
+                  placeholder="예: stock-reports"
+                  class="w-full px-3 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-500">커스텀 도메인이거나 미리보기 테스트 시 직접 입력할 수 있습니다.</span>
+              <button
+                id="syncGithubNowBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shrink-0"
+              >
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                저장소 파일 불러오기
+              </button>
+            </div>
+          </div>
+
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-            <h3 class="text-sm font-bold text-slate-900 mb-2">1. 추천 GitHub 저장소 폴더 구조</h3>
+            <h3 class="text-sm font-bold text-slate-900 mb-2">2. 추천 GitHub 저장소 폴더 구조</h3>
             <pre class="text-xs font-mono bg-slate-900 text-slate-100 p-3.5 rounded-lg overflow-x-auto leading-relaxed">my-stock-reports/
 ├── index.html               &lt;-- 이 파일 (메인 대시보드)
+├── 2026-12-w1.html          &lt;-- 루트에 올려도 자동 인식
 └── reports/
-    ├── 2026-12-w1.html      &lt;-- 기간별 분석 HTML 파일들
-    ├── 2026-11-w4.html
+    ├── 2026-11-w4.html      &lt;-- 하위 폴더에 올려도 자동 인식
     └── 2026-11-w3.html</pre>
             <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
-              GitHub 저장소의 <strong>Settings &gt; Pages</strong>에서 Branch를 <code class="px-1 py-0.5 bg-slate-200 rounded font-mono">main / (root)</code>로 설정하면, 각 카드의 <code class="px-1 py-0.5 bg-slate-200 rounded font-mono">iframe</code>이 <code class="px-1 py-0.5 bg-slate-200 rounded font-mono">reports/*.html</code>의 실제 첫 페이지를 축소해 1행 3개씩 자동으로 보여줍니다.
+              파일 이름에 날짜(예: <code class="px-1 py-0.5 bg-slate-200 rounded font-mono">2026-12-03_삼성전자.html</code>)를 넣으면 자동으로 최신순 정렬되며, 각 HTML 내부의 <code class="px-1 py-0.5 bg-slate-200 rounded font-mono">&lt;title&gt;</code> 태그를 읽어 카드 제목으로 표시합니다.
             </p>
           </div>
 
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
             <div class="flex items-center justify-between gap-2 mb-2">
-              <h3 class="text-sm font-bold text-slate-900">2. 현재 리포트 목록 설정 코드 (<code class="font-mono text-xs">REPORTS</code>)</h3>
+              <h3 class="text-sm font-bold text-slate-900">3. 수동 목록 설정 코드 (비공개 저장소용)</h3>
               <button
                 id="copyConfigBtn"
                 type="button"
@@ -520,12 +579,12 @@
                 코드 복사
               </button>
             </div>
-            <pre id="configCodePreview" class="text-[11px] font-mono bg-slate-900 text-emerald-300 p-3.5 rounded-lg overflow-x-auto max-h-52 custom-scroll"></pre>
+            <pre id="configCodePreview" class="text-[11px] font-mono bg-slate-900 text-emerald-300 p-3.5 rounded-lg overflow-x-auto max-h-44 custom-scroll"></pre>
           </div>
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
             <p class="text-xs text-slate-500">
-              새 리포트를 추가한 뒤 아래 버튼으로 완성된 <code class="font-mono">index.html</code>을 바로 내려받아 GitHub에 올릴 수 있습니다.
+              설정한 내용을 반영한 완성본 <code class="font-mono">index.html</code>을 바로 내려받아 GitHub에 덮어쓰세요.
             </p>
             <button
               id="downloadHtmlBtn"
@@ -552,9 +611,27 @@
 
   <script>
     /* =========================================================================
-     * [사용자 설정 영역] GitHub Pages에 새 기간별 HTML 파일을 올릴 때 아래 배열에 항목을 추가하세요.
-     * - file: 저장소 내 상대 경로 (예: 'reports/2026-12-w1.html')
-     * - isDemo: 실제 파일을 올린 경우 false로 설정하면 iframe이 file 경로의 첫 페이지를 직접 불러옵니다.
+     * [GitHub 자동 연동 설정]
+     * - 비워두면 GitHub Pages 주소(https://아이디.github.io/저장소명/)에서 자동으로 감지합니다.
+     * - 커스텀 도메인을 쓰시는 경우에만 owner, repo를 직접 입력해 주세요.
+     * ========================================================================= */
+    const GITHUB_CONFIG = {
+      owner: '',
+      repo: '',
+      branch: 'HEAD',
+      ignoreFiles: ['index.html', '404.html']
+    };
+
+    /* =========================================================================
+     * [수동 등록 목록 (선택 사항)]
+     * - 비공개(Private) 저장소이거나, 특정 파일의 제목/종목 태그를 직접 지정하고 싶을 때 사용하세요.
+     * - 실제 파일은 isDemo: false 로 설정하면 해당 경로의 HTML 첫 페이지를 직접 불러옵니다.
+     * ========================================================================= */
+    const MANUAL_REPORTS = [];
+
+    /* =========================================================================
+     * [미리보기용 기본 샘플]
+     * - GitHub Pages에서 실제 HTML 파일이 1개 이상 발견되면 샘플은 자동으로 숨겨집니다.
      * ========================================================================= */
     const DEFAULT_REPORTS = [
       {
@@ -625,9 +702,9 @@
       }
     ];
 
-    const STORAGE_KEY = 'stock_archive_reports_v1';
+    const STORAGE_KEY_CUSTOM = 'stock_archive_custom_v2';
+    const STORAGE_KEY_GH = 'stock_archive_gh_v2';
 
-    // Virtual viewport dimensions for scaling the "first page" inside each card
     const VIEWPORT_CONFIG = {
       desktop: { width: 1200, height: 750, ratioClass: 'ratio-desktop' },
       doc:     { width: 960,  height: 720, ratioClass: 'ratio-doc' },
@@ -641,10 +718,21 @@
       sort: 'newest',
       ratio: 'desktop',
       activeViewerId: null,
-      uploadedHtmlContent: null
+      uploadedHtmlContent: null,
+      ghOwner: '',
+      ghRepo: '',
+      isLiveGithub: false
     };
 
-    // Build a realistic standalone HTML preview page for demo cards
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function buildDemoHtml(report) {
       const t = report.theme || {
         accent: '#2563eb',
@@ -728,43 +816,241 @@
     <div class="section-title">이번 기간 주요 분석 목차</div>
     <div class="list">${highlightsHtml}</div>
     <div class="note">
-      ※ 이 화면은 GitHub Pages 적용 전 미리보기용 샘플 페이지입니다. 실제 분석 HTML 파일을 <strong style="color:${textPrimary};">${escapeHtml(report.file)}</strong> 경로에 올리고 <code style="font-family:monospace;">isDemo: false</code>로 바꾸면 실제 파일의 첫 페이지가 그대로 표시됩니다.
+      ※ 이 화면은 미리보기용 샘플입니다. 공개(Public) GitHub Pages 저장소에 실제 분석 HTML 파일을 올리면 자동으로 감지되어 이 샘플 대신 표시됩니다.
     </div>
   </div>
 </body>
 </html>`;
     }
 
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    // Detect owner & repo from GitHub Pages URL (https://owner.github.io/repo/...)
+    function detectGithubRepo() {
+      if (GITHUB_CONFIG.owner && GITHUB_CONFIG.repo) {
+        return { owner: GITHUB_CONFIG.owner.trim(), repo: GITHUB_CONFIG.repo.trim(), source: 'config' };
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_GH) || 'null');
+        if (saved && saved.owner && saved.repo) {
+          return { owner: saved.owner.trim(), repo: saved.repo.trim(), source: 'saved' };
+        }
+      } catch (e) { /* ignore */ }
+
+      const host = window.location.hostname || '';
+      if (/\.github\.io$/i.test(host)) {
+        const owner = host.replace(/\.github\.io$/i, '');
+        const segs = (window.location.pathname || '/').split('/').filter(Boolean);
+        // If first segment looks like a file (e.g., index.html) or empty, it's a user/org root page
+        const isRootSite = segs.length === 0 || /\.html?$/i.test(segs[0]);
+        const repo = isRootSite ? `${owner}.github.io` : segs[0];
+        return { owner, repo, source: 'auto' };
+      }
+      return null;
     }
 
-    function loadReports() {
+    // Parse period, date, category, and clean title from a discovered file path
+    function parseMetaFromPath(path) {
+      const parts = path.split('/');
+      const filename = parts[parts.length - 1];
+      const folder = parts.length > 1 ? parts.slice(0, -1).join('/') : '';
+      const base = filename.replace(/\.html?$/i, '');
+
+      // Try extracting YYYY-MM-DD, YYYY.MM.DD, YYYY_MM_DD, or YYYYMMDD
+      let date = '';
+      let period = '';
+      const fullDateMatch = base.match(/(20\d{2})[-._]?(\d{2})[-._]?(\d{2})/);
+      const weekMatch = base.match(/(20\d{2})[-._]?(\d{2})[-._]?w(\d)/i);
+      const monthMatch = base.match(/(20\d{2})[-._]?(\d{2})/);
+
+      if (fullDateMatch) {
+        date = `${fullDateMatch[1]}-${fullDateMatch[2]}-${fullDateMatch[3]}`;
+        period = `${fullDateMatch[1]}.${fullDateMatch[2]}.${fullDateMatch[3]}`;
+      } else if (weekMatch) {
+        const day = String(Math.min(28, Number(weekMatch[3]) * 7)).padStart(2, '0');
+        date = `${weekMatch[1]}-${weekMatch[2]}-${day}`;
+        period = `${weekMatch[1]}.${weekMatch[2]} ${weekMatch[3]}주차`;
+      } else if (monthMatch) {
+        date = `${monthMatch[1]}-${monthMatch[2]}-01`;
+        period = `${monthMatch[1]}.${monthMatch[2]}`;
+      } else {
+        date = '2000-01-01';
+        period = folder ? folder : '분석 리포트';
+      }
+
+      const cleanTitle = base
+        .replace(/[_-]+/g, ' ')
+        .trim();
+
+      let category = '분석 리포트';
+      if (folder && folder.toLowerCase() !== 'reports') {
+        category = folder;
+      }
+
+      return { period, date, title: cleanTitle || filename, category };
+    }
+
+    function setSyncBanner(type, message) {
+      const banner = document.getElementById('syncBanner');
+      const dot = document.getElementById('syncDot');
+      const msgEl = document.getElementById('syncMessage');
+      if (!banner) return;
+
+      banner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-amber-50', 'border-amber-200', 'text-amber-900', 'bg-blue-50', 'border-blue-200', 'text-blue-900');
+      dot.classList.remove('bg-emerald-500', 'bg-amber-500', 'bg-blue-500');
+
+      if (type === 'success') {
+        banner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        dot.classList.add('bg-emerald-500');
+      } else if (type === 'warning') {
+        banner.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+        dot.classList.add('bg-amber-500');
+      } else {
+        banner.classList.add('bg-blue-50', 'border-blue-200', 'text-blue-900');
+        dot.classList.add('bg-blue-500');
+      }
+      msgEl.textContent = message;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Fetch real .html files from GitHub repository via public REST API
+    async function syncFromGithub(owner, repo, silent) {
+      if (!owner || !repo) return false;
+      state.ghOwner = owner;
+      state.ghRepo = repo;
+      const ownerInput = document.getElementById('ghOwnerInput');
+      const repoInput = document.getElementById('ghRepoInput');
+      if (ownerInput) ownerInput.value = owner;
+      if (repoInput) repoInput.value = repo;
+
+      const branch = GITHUB_CONFIG.branch || 'HEAD';
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
+
+      if (!silent) {
+        setSyncBanner('info', `GitHub 저장소(${owner}/${repo})에서 HTML 리포트를 불러오는 중...`);
+      }
+
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const ignoreSet = new Set((GITHUB_CONFIG.ignoreFiles || ['index.html', '404.html']).map(f => f.toLowerCase()));
+        const htmlItems = (data.tree || []).filter(item => {
+          if (item.type !== 'blob') return false;
+          if (!/\.html?$/i.test(item.path)) return false;
+          const baseName = item.path.split('/').pop().toLowerCase();
+          if (ignoreSet.has(item.path.toLowerCase()) || (item.path.indexOf('/') === -1 && ignoreSet.has(baseName))) {
+            return false;
+          }
+          return true;
+        });
+
+        if (htmlItems.length === 0) {
+          setSyncBanner('warning', `저장소(${owner}/${repo})에 index.html 외 다른 HTML 파일이 아직 없습니다. HTML 파일을 올리면 자동으로 표시됩니다.`);
+          return false;
+        }
+
+        // Determine whether we are currently hosted on this same GitHub Pages site
+        const isSameGithubPages = /\.github\.io$/i.test(window.location.hostname || '');
+        const pagesBaseUrl = `https://${owner}.github.io/${repo.toLowerCase() === `${owner}.github.io`.toLowerCase() ? '' : repo + '/'}`;
+
+        const manualMap = new Map(MANUAL_REPORTS.map(m => [m.file.replace(/^\.\//, ''), m]));
+
+        const discovered = htmlItems.map((item, idx) => {
+          const override = manualMap.get(item.path);
+          const parsed = parseMetaFromPath(item.path);
+          const encodedPath = item.path.split('/').map(encodeURIComponent).join('/');
+          const fileUrl = isSameGithubPages ? `./${encodedPath}` : `${pagesBaseUrl}${encodedPath}`;
+
+          return {
+            id: override?.id || `gh-${idx}-${item.sha.slice(0, 8)}`,
+            period: override?.period || parsed.period,
+            date: override?.date || parsed.date,
+            title: override?.title || parsed.title,
+            category: override?.category || parsed.category,
+            tickers: override?.tickers || [],
+            file: item.path,
+            resolvedUrl: fileUrl,
+            isDemo: false,
+            fromGithub: true
+          };
+        });
+
+        // Merge any manual entries not already in discovered
+        const discoveredPaths = new Set(discovered.map(d => d.file));
+        const extraManual = MANUAL_REPORTS.filter(m => !discoveredPaths.has(m.file.replace(/^\.\//, '')));
+
+        state.reports = [...discovered, ...extraManual, ...loadCustomReports()];
+        state.isLiveGithub = true;
+        renderAll();
+        setSyncBanner('success', `GitHub 저장소(${owner}/${repo})에서 ${discovered.length}개의 HTML 리포트를 자동으로 불러왔습니다.`);
+
+        // If on same origin, enrich each card's title from the HTML file's actual <title> tag
+        if (isSameGithubPages) {
+          enrichTitlesFromSameOrigin(discovered);
+        }
+        return true;
+      } catch (err) {
+        setSyncBanner(
+          'warning',
+          `저장소(${owner}/${repo}) 자동 불러오기에 실패했습니다. 비공개(Private) 저장소인 경우 Public으로 전환하거나 'GitHub 연동 · 가이드'에서 수동 목록을 추가해 주세요.`
+        );
+        return false;
+      }
+    }
+
+    async function enrichTitlesFromSameOrigin(items) {
+      let updated = false;
+      await Promise.all(items.map(async item => {
+        try {
+          const res = await fetch(item.resolvedUrl);
+          if (!res.ok) return;
+          const text = await res.text();
+          const m = text.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+          if (m && m[1]) {
+            const docTitle = m[1].replace(/\s+/g, ' ').trim();
+            if (docTitle && docTitle.length > 1 && docTitle !== item.title) {
+              item.title = docTitle;
+              updated = true;
+            }
+          }
+        } catch (e) { /* ignore individual fetch failures */ }
+      }));
+      if (updated) {
+        renderAll();
+      }
+    }
+
+    function loadCustomReports() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CUSTOM);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            state.reports = parsed;
-            return;
-          }
+          if (Array.isArray(parsed)) return parsed;
         }
-      } catch (e) {
-        // Ignore storage errors in restricted environments
-      }
-      state.reports = DEFAULT_REPORTS.map(item => ({ ...item }));
+      } catch (e) { /* ignore */ }
+      return [];
     }
 
-    function saveReports() {
+    function saveCustomReports() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.reports));
-      } catch (e) {
-        // Ignore storage errors
+        const customOnly = state.reports.filter(r => r.isCustomAdded);
+        localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customOnly));
+      } catch (e) { /* ignore */ }
+    }
+
+    async function bootApp() {
+      const custom = loadCustomReports();
+      if (MANUAL_REPORTS.length > 0) {
+        state.reports = [...MANUAL_REPORTS.map(r => ({ ...r, isDemo: false })), ...custom];
+      } else {
+        state.reports = [...custom, ...DEFAULT_REPORTS.map(r => ({ ...r }))];
+      }
+      renderAll();
+
+      const detected = detectGithubRepo();
+      if (detected) {
+        await syncFromGithub(detected.owner, detected.repo, false);
       }
     }
 
@@ -876,12 +1162,9 @@
                 scrolling="no"
                 tabindex="-1"
                 loading="lazy"
-                sandbox="allow-scripts allow-same-origin"
                 title="${escapeHtml(report.title)} 첫 페이지"
                 style="width:${vp.width}px;height:${vp.height}px;"
               ></iframe>
-
-
 
               <!-- Hover Action Overlay -->
               <div class="preview-overlay absolute inset-0 z-10 bg-slate-900/35 backdrop-blur-[1px] flex items-center justify-center">
@@ -913,9 +1196,7 @@
               </div>
 
               <div class="space-y-2.5 pt-1">
-                <div class="flex flex-wrap gap-1.5">
-                  ${tickerHtml}
-                </div>
+                ${tickerHtml ? `<div class="flex flex-wrap gap-1.5">${tickerHtml}</div>` : ''}
                 <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
                   <span class="text-[11px] font-mono text-slate-400 truncate" title="${escapeHtml(report.file)}">
                     ${escapeHtml(report.file)}
@@ -935,7 +1216,6 @@
         `;
       }).join('');
 
-      // Populate iframe src or srcdoc & bind listeners
       grid.querySelectorAll('.preview-iframe').forEach(iframe => {
         const id = iframe.getAttribute('data-report-id');
         const report = state.reports.find(r => r.id === id);
@@ -945,7 +1225,7 @@
         } else if (report.isDemo) {
           iframe.srcdoc = buildDemoHtml(report);
         } else {
-          iframe.src = report.file;
+          iframe.src = report.resolvedUrl || report.file;
         }
       });
 
@@ -977,7 +1257,6 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // Dynamically scale each iframe so its virtual page width matches the card container width
     function scaleAllPreviews() {
       const vp = VIEWPORT_CONFIG[state.ratio];
       document.querySelectorAll('.preview-stage').forEach(stage => {
@@ -1010,10 +1289,9 @@
       } else if (report.isDemo) {
         iframe.srcdoc = buildDemoHtml(report);
       } else {
-        iframe.src = report.file;
+        iframe.src = report.resolvedUrl || report.file;
       }
 
-      const wrap = document.getElementById('viewerFrameWrap');
       if (state.ratio === 'mobile') {
         setViewerWidth('mobile');
       } else {
@@ -1082,22 +1360,25 @@
     }
 
     function getCleanExportReports() {
-      return state.reports.map(r => ({
-        id: r.id,
-        period: r.period,
-        date: r.date,
-        title: r.title,
-        category: r.category,
-        tickers: r.tickers || [],
-        file: r.file,
-        isDemo: Boolean(r.isDemo && !r.customHtml)
-      }));
+      return state.reports
+        .filter(r => !r.isDemo)
+        .map(r => ({
+          id: r.id,
+          period: r.period,
+          date: r.date,
+          title: r.title,
+          category: r.category,
+          tickers: r.tickers || [],
+          file: r.file,
+          isDemo: false
+        }));
     }
 
     function updateConfigCodePreview() {
       const el = document.getElementById('configCodePreview');
       if (!el) return;
-      el.textContent = 'const DEFAULT_REPORTS = ' + JSON.stringify(getCleanExportReports(), null, 2) + ';';
+      const list = getCleanExportReports();
+      el.textContent = 'const MANUAL_REPORTS = ' + JSON.stringify(list, null, 2) + ';';
     }
 
     function copyText(text) {
@@ -1127,19 +1408,32 @@
     }
 
     function downloadUpdatedIndexHtml() {
-      const exportedReports = getCleanExportReports();
+      const exportedManual = getCleanExportReports();
+      const exportedGhConfig = {
+        owner: state.ghOwner || GITHUB_CONFIG.owner || '',
+        repo: state.ghRepo || GITHUB_CONFIG.repo || '',
+        branch: GITHUB_CONFIG.branch || 'HEAD',
+        ignoreFiles: GITHUB_CONFIG.ignoreFiles || ['index.html', '404.html']
+      };
+
       const docClone = document.documentElement.cloneNode(true);
-      // Clean transient modal/grid DOM so downloaded file boots cleanly
       const scripts = docClone.querySelectorAll('script');
       const mainScript = scripts[scripts.length - 1];
-      if (mainScript && mainScript.textContent.includes('const DEFAULT_REPORTS =')) {
-        mainScript.textContent = mainScript.textContent.replace(
-          /const DEFAULT_REPORTS = \[[\s\S]*?\];/,
-          'const DEFAULT_REPORTS = ' + JSON.stringify(exportedReports, null, 2) + ';'
-        );
+      if (mainScript) {
+        mainScript.textContent = mainScript.textContent
+          .replace(
+            /const GITHUB_CONFIG = \{[\s\S]*?\};/,
+            'const GITHUB_CONFIG = ' + JSON.stringify(exportedGhConfig, null, 2) + ';'
+          )
+          .replace(
+            /const MANUAL_REPORTS = \[[\s\S]*?\];/,
+            'const MANUAL_REPORTS = ' + JSON.stringify(exportedManual, null, 2) + ';'
+          );
       }
       const gridEl = docClone.querySelector('#reportGrid');
       if (gridEl) gridEl.innerHTML = '';
+      const bannerEl = docClone.querySelector('#syncBanner');
+      if (bannerEl) bannerEl.classList.add('hidden');
       const modal1 = docClone.querySelector('#viewerModal');
       if (modal1) modal1.classList.add('hidden');
       const modal2 = docClone.querySelector('#manageModal');
@@ -1178,7 +1472,6 @@
     }
 
     function initEvents() {
-      // Search
       const searchInput = document.getElementById('searchInput');
       const clearBtn = document.getElementById('clearSearchBtn');
       searchInput.addEventListener('input', () => {
@@ -1193,13 +1486,11 @@
         renderGrid();
       });
 
-      // Sort
       document.getElementById('sortSelect').addEventListener('change', e => {
         state.sort = e.target.value;
         renderGrid();
       });
 
-      // Ratio switcher
       document.querySelectorAll('.ratio-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.ratio = btn.getAttribute('data-ratio');
@@ -1213,13 +1504,35 @@
         });
       });
 
-      // Reset filters
       document.getElementById('resetFilterBtn').addEventListener('click', () => {
         state.search = '';
         state.category = '전체';
         searchInput.value = '';
         clearBtn.classList.add('hidden');
         renderAll();
+      });
+
+      document.getElementById('resyncBtn').addEventListener('click', () => {
+        const detected = state.ghOwner && state.ghRepo
+          ? { owner: state.ghOwner, repo: state.ghRepo }
+          : detectGithubRepo();
+        if (detected) {
+          syncFromGithub(detected.owner, detected.repo, false);
+        }
+      });
+
+      document.getElementById('syncGithubNowBtn').addEventListener('click', async () => {
+        const owner = document.getElementById('ghOwnerInput').value.trim();
+        const repo = document.getElementById('ghRepoInput').value.trim();
+        if (!owner || !repo) {
+          showToast('GitHub 아이디와 저장소 이름을 모두 입력해 주세요.');
+          return;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY_GH, JSON.stringify({ owner, repo }));
+        } catch (e) { /* ignore */ }
+        closeManageModal();
+        await syncFromGithub(owner, repo, false);
       });
 
       // Viewer Modal controls
@@ -1239,17 +1552,17 @@
           const url = URL.createObjectURL(blob);
           window.open(url, '_blank', 'noopener');
         } else {
-          window.open(report.file, '_blank', 'noopener');
+          window.open(report.resolvedUrl || report.file, '_blank', 'noopener');
         }
       });
 
       document.getElementById('viewerDeleteBtn').addEventListener('click', () => {
         if (!state.activeViewerId) return;
         state.reports = state.reports.filter(r => r.id !== state.activeViewerId);
-        saveReports();
+        saveCustomReports();
         closeViewer();
         renderAll();
-        showToast('리포트가 목록에서 삭제되었습니다.');
+        showToast('리포트가 목록에서 제외되었습니다.');
       });
 
       // Manage Modal controls
@@ -1263,7 +1576,6 @@
       document.getElementById('tabAddBtn').addEventListener('click', () => switchManageTab('add'));
       document.getElementById('tabGuideBtn').addEventListener('click', () => switchManageTab('guide'));
 
-      // Local HTML file upload reader
       document.getElementById('inputLocalHtml').addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         const statusEl = document.getElementById('localFileStatus');
@@ -1284,7 +1596,6 @@
         reader.readAsText(file, 'utf-8');
       });
 
-      // Add Report form submit
       document.getElementById('addReportForm').addEventListener('submit', e => {
         e.preventDefault();
         const period = document.getElementById('inputPeriod').value.trim();
@@ -1307,12 +1618,13 @@
           category,
           tickers,
           file,
-          isDemo: !state.uploadedHtmlContent,
+          isDemo: false,
+          isCustomAdded: true,
           customHtml: state.uploadedHtmlContent || null
         };
 
-        state.reports.unshift(newReport);
-        saveReports();
+        state.reports = [newReport, ...state.reports.filter(r => !r.isDemo)];
+        saveCustomReports();
         state.uploadedHtmlContent = null;
         e.target.reset();
         document.getElementById('inputDate').value = new Date().toISOString().slice(0, 10);
@@ -1325,26 +1637,27 @@
         showToast(`"${period}" 리포트가 추가되었습니다.`);
       });
 
-      // Copy config & Download HTML
       document.getElementById('copyConfigBtn').addEventListener('click', () => {
         copyText(document.getElementById('configCodePreview').textContent);
       });
       document.getElementById('downloadHtmlBtn').addEventListener('click', downloadUpdatedIndexHtml);
       document.getElementById('footerDownloadBtn').addEventListener('click', downloadUpdatedIndexHtml);
 
-      // Reset Demo
       document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY_CUSTOM);
+          localStorage.removeItem(STORAGE_KEY_GH);
+        } catch (e) { /* ignore */ }
         state.reports = DEFAULT_REPORTS.map(item => ({ ...item }));
-        saveReports();
         state.search = '';
         state.category = '전체';
         searchInput.value = '';
         clearBtn.classList.add('hidden');
+        document.getElementById('syncBanner').classList.add('hidden');
         renderAll();
         showToast('기본 샘플 목록으로 복원되었습니다.');
       });
 
-      // Keyboard ESC to close modals
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
           if (!document.getElementById('viewerModal').classList.contains('hidden')) closeViewer();
@@ -1352,7 +1665,6 @@
         }
       });
 
-      // Re-scale iframe thumbnails on window resize
       let resizeRaf = null;
       window.addEventListener('resize', () => {
         if (resizeRaf) cancelAnimationFrame(resizeRaf);
@@ -1360,10 +1672,8 @@
       });
     }
 
-    // Boot
-    loadReports();
     initEvents();
-    renderAll();
+    bootApp();
   </script>
 </body>
 </html>
